@@ -85,7 +85,8 @@ That's roughly **$2,200 a month**, and it barely moves with volume.
 The break-even point is where those two lines cross:
 
 ```
-break-even requests per day = (monthly fixed cost ÷ 30) ÷ API cost per request
+break-even requests per day
+= (monthly fixed cost ÷ 30) ÷ API cost per request
 ```
 
 | Compared with | Owning is cheaper above |

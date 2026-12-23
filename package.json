@@ -23,7 +23,7 @@
     }
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test scripts/test-game.mjs",
     "dev": "eleventy --serve",
     "build": "eleventy",
     "resume:pdf": "npm run build && node scripts/build-resume-pdf.mjs"

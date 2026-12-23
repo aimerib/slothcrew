@@ -14,15 +14,25 @@ pagination:
   addAllPagesToCollections: true
 permalink: /blog/tags/{{ tag | slug }}/
 eleventyComputed:
-  title: "Posts tagged \"{{ tag }}\""
+  title: "Letters about {{ tag | topic }}"
+  description: "What Aimeri Baddouh has written about {{ tag | topic }}."
+styles:
+  - /assets/css/blog.css
 ---
 {% from "post-list.njk" import postList %}
+{% from "letter.njk" import stamp, stars %}
 
-<div class="container">
-    <header class="page-header">
-        <p class="page-header-links"><a class="link-arrow back-link" href="/blog/tags/"><span aria-hidden="true">←</span> All topics</a></p>
-        <h1>#{{ tag }}</h1>
-    </header>
+<div class="night-page">
+    {{ stars([[4, 6, 18], [0, 11, 10], [5, 90, 13], [2, 95, 24]]) }}
+    <div class="container">
+        <header class="page-header">
+            <p class="page-header-links"><a href="/blog/tags/">All topics</a></p>
+            <h1>Letters about {{ tag | topic }}</h1>
+        </header>
 
-    {{ postList(collections[tag] | reverse, tag) }}
+        <div class="sheet paper">
+            {{ stamp() }}
+            {{ postList(collections[tag] | reverse, tag) }}
+        </div>
+    </div>
 </div>

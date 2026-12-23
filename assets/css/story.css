@@ -1,0 +1,911 @@
+/*
+  The storybook: the home page.
+  Every chapter is a film set that stays put while its words go by on the quiet
+  side. On phones the picture comes first and the words follow underneath.
+*/
+
+/* ------------------------------------------------------------
+   Cover
+   ------------------------------------------------------------ */
+.opening {
+  position: relative;
+}
+
+.cover {
+  --fw: max(100vw, 177.778svh);   /* the picture covers the window from its top left corner */
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.cover-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--fw);
+  aspect-ratio: 16 / 9;
+}
+
+.cover-frame > picture img {
+  width: 100%;
+  height: 100%;
+}
+
+/* On an iPhone the night begins above the page, behind the clock. */
+@supports (-webkit-touch-callout: none) {
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 6rem;
+    background: linear-gradient(var(--night), transparent);
+  }
+}
+
+.cover-text {
+  position: absolute;
+  z-index: 2;
+  top: min(calc(var(--fw) * 0.272), calc(100svh - 14.5rem));
+  left: calc(var(--fw) * 0.049);
+  width: min(calc(var(--fw) * 0.36), 34rem);
+}
+
+.cover-name {
+  font-family: var(--font-title);
+  font-size: clamp(1.5rem, calc(var(--fw) * 0.0195), 2.5rem);
+  line-height: 1.2;
+}
+
+.cover-subtitle {
+  margin-top: 0.1rem;
+  font-size: clamp(1.125rem, calc(var(--fw) * 0.0145), 1.75rem);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--cream-2);
+}
+
+.cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.6rem;
+  margin-top: clamp(1.1rem, calc(var(--fw) * 0.017), 2rem);
+}
+
+/* Opaque, because Safari leaves out a see-through underline where the text has two shadows. */
+.cover-hurry {
+  text-decoration-color: color-mix(in srgb, var(--link) 65%, var(--night));
+}
+
+/* ------------------------------------------------------------
+   Dedication and contents: the first two pages
+   ------------------------------------------------------------ */
+.front {
+  position: relative;
+  z-index: 3;
+  padding: 58svh var(--gutter) 22svh;
+  background: linear-gradient(transparent, rgb(16 18 42 / 0.35) 14svh, rgb(16 18 42 / 0.82) 32svh, var(--night) 48svh);
+  scroll-margin-top: -54svh;
+}
+
+.front-page {
+  display: grid;
+  gap: 4.5rem;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.dedication {
+  max-width: 29rem;
+}
+
+.dedication h2 {
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: clamp(2.125rem, 1.6rem + 1.7vw, 3rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.whole {
+  white-space: nowrap;
+}
+
+.dedication p {
+  margin-top: 1.1rem;
+  text-wrap: pretty;
+}
+
+.toc li {
+  border-top: 1px solid var(--rule);
+}
+
+.toc li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.toc a {
+  display: grid;
+  grid-template-columns: 3.3rem 1fr;
+  align-items: baseline;
+  padding-block: 0.7rem 0.75rem;
+  text-decoration: none;
+}
+
+/* a low window should still show all nine */
+@media (min-width: 62.5em) and (max-height: 53.75em) {
+  .toc a {
+    padding-block: 0.42rem 0.5rem;
+  }
+}
+
+.toc-n {
+  font-family: var(--font-title);
+  font-size: 1.125rem;
+  color: var(--fg-3);
+}
+
+.toc-t {
+  font-family: var(--font-title);
+  font-size: clamp(1.4375rem, 1.3rem + 0.5vw, 1.6875rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.toc-d {
+  grid-column: 2;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: var(--fg-2);
+}
+
+.toc a:hover,
+.toc a:hover .toc-n,
+.toc a:hover .toc-d {
+  color: var(--lantern);
+}
+
+@media (min-width: 62.5em) {
+  .front-page {
+    grid-template-columns: minmax(20rem, 27rem) minmax(0, 1fr);
+    gap: clamp(3.5rem, 7vw, 8rem);
+  }
+
+  .dedication {
+    padding-top: 0.2rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   Chapters
+   ------------------------------------------------------------ */
+/* The picture never moves. It is pinned to the window from the moment its chapter comes
+   into view until the chapter has gone, and the chapter's own edges uncover and cover it. */
+.spread {
+  position: relative;
+  display: flow-root;
+  overflow: clip;
+  scroll-margin-top: -13svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-block: -100svh;
+  overflow: hidden;
+}
+
+/* When the picture is larger than the window, the side with the words on it is kept and
+   the busy side is trimmed, and more is trimmed from the ground than from the heads. */
+.frame {
+  --fw: clamp(100vw, 177.778svh, 112vw);
+  position: absolute;
+  top: calc((100svh - var(--fw) * 0.5625) * var(--lift, 0.3));
+  width: var(--fw);
+  aspect-ratio: 16 / 9;
+}
+
+[data-side="left"] .frame {
+  left: calc((100vw - var(--fw)) * var(--trim, 0.1));
+}
+
+[data-side="right"] .frame {
+  right: calc((100vw - var(--fw)) * var(--trim, 0.1));
+}
+
+.frame picture img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Dusk at the edges: each chapter comes out of the night and goes back into it. */
+.spread::before,
+.spread::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  height: 46svh;
+  pointer-events: none;
+}
+
+.spread::before {
+  top: 0;
+  background: linear-gradient(var(--night), rgb(16 18 42 / 0.86) 22%, rgb(16 18 42 / 0.45) 55%, rgb(16 18 42 / 0.12) 82%, transparent);
+}
+
+.spread::after {
+  bottom: 0;
+  background: linear-gradient(transparent, rgb(16 18 42 / 0.12) 18%, rgb(16 18 42 / 0.45) 45%, rgb(16 18 42 / 0.86) 78%, var(--night));
+}
+
+/* a little smoke behind the words */
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(16 18 42 / 0.7), rgb(16 18 42 / 0.58) 46%, transparent 68%);
+  pointer-events: none;
+}
+
+/* in a small window the words lie across the picture */
+@media (max-width: 54rem) {
+  .stage::after {
+    background: linear-gradient(90deg, rgb(16 18 42 / 0.76) 21rem, transparent 34rem);
+  }
+}
+
+[data-side="right"] .stage::after {
+  transform: scaleX(-1);
+}
+
+.column {
+  position: relative;
+  z-index: 2;
+  width: max(17rem, min(31rem, 39vw));
+  margin-top: 100svh;     /* takes back the stage's margin */
+  padding: 34svh 0 46svh;
+}
+
+[data-side="left"] .column {
+  margin-left: max(var(--gutter), 7vw);
+}
+
+[data-side="right"] .column {
+  margin-left: auto;
+  margin-right: max(var(--gutter), var(--edge, 6vw));
+}
+
+.chapter p {
+  font-family: var(--font-title);
+  font-size: 1.625rem;
+  line-height: 1;
+  color: var(--lantern);
+}
+
+.chapter h1,
+.chapter h2 {
+  margin-top: 0.55rem;
+  font-family: var(--font-title);
+  font-size: clamp(2.5rem, 1.7rem + 2.3vw, 3.875rem);
+  line-height: 1.04;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+.prose {
+  margin-top: 1.7rem;
+  text-shadow: 0 0 0.9em rgb(16 18 42 / 0.75);
+}
+
+.prose p {
+  text-wrap: pretty;
+}
+
+.prose p + p {
+  margin-top: 0.72em;
+}
+
+.prose strong {
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* One picture and a few words, on pages of their own */
+.plate::before {
+  display: none;
+}
+
+.plate .column {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 1rem) 0 14svh;
+}
+
+.plate-ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.6rem;
+  margin-top: 2rem;
+}
+
+/* A window narrower than the film: the frame no longer fills it, so its own edges fade. */
+@media (max-aspect-ratio: 1587/1000) {
+  .frame {
+    --lift: 0.5;
+    -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+    mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  }
+}
+
+/* Three lamps, lit one after another */
+.state {
+  position: absolute;
+  inset: 0;
+}
+
+.state[data-state="0"] {
+  position: static;
+}
+
+.js .state {
+  opacity: 0;
+  transition: opacity 0.5s steps(5);
+}
+
+.js .state[data-state="0"],
+.js .state.is-lit,
+.js [data-door="open"] .state {
+  opacity: 1;
+}
+
+/* The door is shut, or moving, or open. The reel is only there while it moves. */
+[data-door] .loop[data-reel] {
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+
+[data-door="moving"] .loop[data-reel] {
+  visibility: visible;
+  transition: none;
+}
+
+.way-in {
+  position: absolute;
+  inset: 25% 43.5% 24% 34.5%;
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .way-in {
+    inset: 29% 8.5% 28.5% 49%;
+  }
+}
+
+/* ------------------------------------------------------------
+   VII: the path, the portrait
+   ------------------------------------------------------------ */
+.path {
+  margin-top: 1.1rem;
+  font-size: 1.0625rem;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.path li {
+  position: relative;
+  padding: 0.65rem 0 0.75rem 1.5rem;
+}
+
+/* stepping stones */
+.path li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.02rem;
+  width: 0.62rem;
+  height: 0.55rem;
+  border-radius: 55% 45% 50% 50%;
+  background: var(--felt);
+}
+
+.path li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 0.27rem;
+  top: 1.95rem;
+  bottom: -0.65rem;
+  border-left: 1.5px dashed var(--rule-strong);
+}
+
+.path-date {
+  font-family: var(--font-label);
+  font-size: var(--label);
+  color: var(--fg-2);
+}
+
+.path h4 {
+  font-family: var(--font-title);
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.pegged {
+  --focus: var(--felt);
+  position: relative;
+  width: min(19rem, 78%);
+  margin: 6rem auto 0;
+  padding: 0.85rem 0.85rem 1rem;
+  background: linear-gradient(170deg, #fbf4e6, #efe2ca);
+  color: var(--ink);
+  box-shadow: 0 0.2rem 0.3rem rgb(6 6 20 / 0.4), 0 1.2rem 2rem rgb(6 6 20 / 0.5);
+  transform: rotate(1.8deg);
+}
+
+.pegged img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.pegged figcaption {
+  margin-top: 0.8rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.pegged a {
+  --link: var(--felt-ink);
+}
+
+/* ------------------------------------------------------------
+   VIII and IX: letters
+   ------------------------------------------------------------ */
+.letters,
+.letter {
+  position: relative;
+  margin-top: 3rem;
+  padding: 1.8rem clamp(1.4rem, 5vw, 2.2rem) 2rem;
+  background: linear-gradient(172deg, #f9f0de, #f0e1c6);
+  box-shadow: 0 0.2rem 0.3rem rgb(6 6 20 / 0.35), 0 1.4rem 2.4rem rgb(6 6 20 / 0.45);
+}
+
+.letters {
+  transform: rotate(-0.5deg);
+}
+
+.letters .post-list {
+  margin-top: 0.8rem;
+}
+
+.letters-more {
+  margin-top: 1.2rem;
+}
+
+.letter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.35rem;
+  scroll-margin-top: 1.75rem;
+  transform: rotate(0.4deg);
+}
+
+/* Google's box is 304px wide, whatever the paper, and it may not come. */
+.letter-check {
+  overflow-x: auto;   /* without scripts it is a bigger one */
+}
+
+@media (max-width: 380px) {
+  .js .letter-check:has(iframe) {
+    height: 3.9rem;
+    transform: scale(0.8);
+    transform-origin: 0 0;
+  }
+}
+
+/* The address and the stamp share their lines, so both go by the width of the paper
+   (inside its margins: that is what a container measures). */
+.letter {
+  container-type: inline-size;
+}
+
+.letter-head {
+  display: grid;
+  align-content: start;
+  padding-right: 7.25rem;
+  min-height: 6.9rem;
+  font-family: var(--font-title);
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+.letter .stamp {
+  top: 1rem;
+  right: 1rem;
+  width: 3.9rem;
+}
+
+@container (min-width: 22.5rem) {
+  .letter-head {
+    padding-right: 9rem;
+    font-size: 1.375rem;
+  }
+
+  .letter .stamp {
+    top: 1.9rem;
+    right: 1.9rem;
+    width: 5.25rem;
+  }
+}
+
+@container (max-width: 16.5rem) {
+  .letter .postmark {
+    display: none;
+  }
+}
+
+@media (max-width: 19em) {
+  .letter-head {
+    padding-right: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.letter-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.3rem;
+  font-size: 1.0625rem;
+  color: var(--fg-2);
+}
+
+.form-row {
+  display: grid;
+  gap: 1.35rem;
+}
+
+@media (min-width: 32.5em) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.addresses {
+  margin-top: 3rem;
+  font-size: 1.0625rem;
+}
+
+.addresses > div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.addresses dt {
+  color: var(--fg-2);
+}
+
+.addresses dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 26rem) {
+  .addresses > div {
+    grid-template-columns: 6.2rem 1fr;
+    column-gap: 0.75rem;
+  }
+}
+
+@media (max-width: 19em) {
+  .addresses > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+/* ------------------------------------------------------------
+   Phones, and windows taller than they are wide
+   ------------------------------------------------------------ */
+@media (max-aspect-ratio: 5/4) {
+  /* On a tablet or a very small phone the cover would hide its own sloth behind the words if it filled
+     the width. There it keeps its height, and the painted sky goes on past its edges. */
+  .cover {
+    --fw: max(56.25svh, min(100vw, 66.4svh, (100svh - 12.5rem) * 0.88));
+    --soft: clamp(0px, (100vw - var(--fw)) * 4, 16%);
+    background: linear-gradient(#0a0d1d, #0e1531 28%, #142046 50%, #172448 61%, #1c3450 70%, #24484f 78%, #265355 86%, #265456);
+  }
+
+  .cover-frame {
+    left: 50%;
+    aspect-ratio: 9 / 16;
+    transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--soft), #000 calc(100% - var(--soft)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--soft), #000 calc(100% - var(--soft)), transparent);
+  }
+
+  /* a shade behind the words, but not over the lantern */
+  .cover::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: max(32svh, 17rem);
+    background: linear-gradient(transparent, rgb(16 18 42 / 0.5) 34%, rgb(16 18 42 / 0.66) 78%, rgb(16 18 42 / 0.9));
+  }
+
+  .cover-text {
+    text-shadow: 0 0 0.8em rgb(16 18 42 / 0.9), 0 0 0.3em rgb(16 18 42 / 0.6);
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 0 var(--gutter) max(2rem, 4.5svh);
+    text-align: center;
+  }
+
+  .cover-name {
+    font-size: clamp(1.5rem, 7.4vw, 1.75rem);
+  }
+
+  .cover-subtitle {
+    font-size: 1.1875rem;
+  }
+
+  .cover-actions {
+    justify-content: center;
+    margin-top: 1.2rem;
+  }
+
+  .front {
+    padding-top: 34svh;
+    padding-bottom: 6rem;
+    background: linear-gradient(transparent, rgb(16 18 42 / 0.6) 8svh, var(--night) 22svh);
+    scroll-margin-top: -24svh;
+  }
+
+  .dedication,
+  .toc {
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+
+  /* a chapter opens on its picture and its first sentence, whatever the height */
+  .spread {
+    scroll-margin-top: min(0px, calc(70svh - 5rem - min(100vw, 82svh) * 1.1));
+  }
+
+  .spread::before,
+  .spread::after,
+  .stage::after {
+    display: none;
+  }
+
+  .stage {
+    position: relative;
+    height: auto;
+    margin-block: 0;
+  }
+
+  [data-side] .frame {
+    --fw: min(100vw, 82svh);
+    position: relative;
+    inset: auto;
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+    -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 74%, transparent);
+    mask-image: linear-gradient(transparent, #000 10%, #000 74%, transparent);
+  }
+
+  [data-side] .column {
+    width: auto;
+    max-width: 36rem;
+    margin: calc(min(100vw, 82svh) * -0.15) auto 0;
+    padding: 0 var(--gutter) 6.5rem;
+  }
+
+  .plate .column {
+    min-height: 0;
+    padding-block: 0 4.5rem;
+  }
+}
+
+@media (max-aspect-ratio: 5/4) and (min-aspect-ratio: 82/100) {
+  [data-side] .frame {
+    -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 74%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(transparent, #000 10%, #000 74%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+
+/* A phone on its side: the words get what the title leaves them, and the pictures lose only ground. */
+@media (min-aspect-ratio: 5/4) and (max-height: 480px) {
+  .frame {
+    --lift: 0;
+  }
+
+  .cover-text {
+    top: calc(var(--fw) * 0.262);
+    width: calc(100% - var(--fw) * 0.049 - var(--gutter));
+  }
+
+  .cover-name {
+    font-size: 1.375rem;
+  }
+
+  .cover-subtitle {
+    font-size: 1.0625rem;
+  }
+
+  .cover-actions {
+    gap: 0.35rem 1.2rem;
+    margin-top: 0.6rem;
+  }
+
+  .cover-actions .button {
+    min-height: 2.75rem;
+    padding-block: 0.45rem 0.5rem;
+  }
+}
+
+/* A very low window, or a very large type size: the cover grows with its words. */
+@media (max-height: 22rem) {
+  .cover {
+    --drop: 3rem;   /* the lettering starts under the name in the header */
+    position: relative;
+    height: auto;
+  }
+
+  .cover-frame {
+    top: var(--drop);
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 6rem;
+    background: linear-gradient(transparent, var(--night));
+  }
+
+  .cover-text {
+    position: relative;
+    inset: auto;
+    width: auto;
+    text-shadow: 0 0 0.8em rgb(16 18 42 / 0.9), 0 0 0.3em rgb(16 18 42 / 0.6);
+    padding: calc(max(var(--fw) * 0.262, 6.5rem) + var(--drop) * 0.8) var(--gutter) 2rem;
+  }
+
+  .front {
+    scroll-margin-top: 0;
+  }
+}
+
+@media (max-height: 22rem) and (min-width: 44rem) {
+  .cover {
+    --drop: 0rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   On paper: a small picture book, in one column
+   ------------------------------------------------------------ */
+@media print {
+  .cover {
+    background: none;
+  }
+
+  .cover,
+  .stage {
+    position: static;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  .cover-frame,
+  [data-side] .frame {
+    position: relative;
+    inset: auto;
+    width: auto;
+    aspect-ratio: auto;
+    margin: 0 auto;
+    transform: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .cover-frame > picture img,
+  .frame picture img {
+    width: auto;
+    max-width: 5.4in;
+    height: auto;
+    max-height: 4.6in;
+    margin-inline: auto;
+  }
+
+  .cover::after,
+  .cover-actions,
+  .spread::before,
+  .spread::after,
+  .stage::after,
+  .toc,
+  .tag-string,
+  .letter {
+    display: none;
+  }
+
+  .cover-text {
+    position: static;
+    width: auto;
+    padding: 1.5rem 0 0;
+    text-align: center;
+    text-shadow: none;
+  }
+
+  .cover-subtitle {
+    color: var(--fg-2);
+  }
+
+  .front {
+    padding: 2.5rem 0 0;
+    background: none;
+  }
+
+  .spread {
+    overflow: visible;
+    margin-top: 3.5rem;
+  }
+
+  .js .state {
+    opacity: 1;
+  }
+
+  [data-side] .column {
+    width: auto;
+    max-width: 5.6in;
+    margin: 1.5rem auto 0;
+    padding: 0;
+  }
+
+  .chapter {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  .chapter p {
+    color: inherit;
+  }
+
+  .prose {
+    text-shadow: none;
+  }
+
+  .tag,
+  .tag-paper,
+  .pegged,
+  .letters {
+    transform: none !important;
+    box-shadow: none;
+    filter: none;
+    break-inside: avoid;
+  }
+
+  .tag-paper::before {
+    display: none;
+  }
+}

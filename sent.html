@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: Your letter is here
+permalink: /sent/index.html
+noindex: true
+eleventyExcludeFromCollections: true
+styles:
+  - /assets/css/story.css
+---
+{% from "story.njk" import still, loops with context %}
+
+<section class="spread plate" data-side="right">
+    <div class="stage">
+        <div class="frame">
+            {{ still("morning", "Early morning at the desk. The brass lantern hangs from the desk lamp, still lit, and far behind it, small against the sun, the sloth is climbing home along a wire.", "", true) }}
+            {{ loops("morning") }}
+        </div>
+    </div>
+    <div class="column">
+        <header class="chapter">
+            <h1>Thank You</h1>
+        </header>
+        <div class="prose">
+            <p>Your letter is already here. The sloth did not carry it.</p>
+            <p>I will read it slowly, and send you an answer. He will not carry that either.</p>
+        </div>
+        <p class="plate-ways"><a href="/">Back to the cover</a> <a href="/blog/">Read some of my letters</a></p>
+    </div>
+</section>

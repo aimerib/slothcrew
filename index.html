@@ -1,361 +1,511 @@
 ---
 layout: base.njk
 bodyClass: home
+styles:
+  - /assets/css/story.css
 ---
 {% from "post-list.njk" import postList %}
+{% from "letter.njk" import stamp %}
+{% from "story.njk" import still, loops, string with context %}
 
-<section class="hero" aria-labelledby="hero-title">
-    <div class="container">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>AI engineer at ServicePros</p>
-        <h1 class="hero-title" id="hero-title">I build, research, and teach&nbsp;<span class="hero-accent">AI.</span><span class="cursor" aria-hidden="true"></span></h1>
-        <div class="hero-body">
-            <p class="lead">I'm back at ServicePros, this time focused on AI: putting it to work in production, finding
-                out what it can and can't do, and helping people use it well. Before that, over seven years of
-                full-stack and DevOps work in Rails, Go, and Rust.</p>
-            <div class="hero-actions">
-                <a class="button" href="#work">Selected work</a>
-                <a class="link-arrow" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
+{# ---------- Cover ---------- #}
+<div class="opening">
+    <section class="cover" aria-labelledby="book-title">
+        <div class="cover-frame">
+            {{ still("cover", "A woolly sloth in a red scarf hangs by one arm from a crooked tree, on a very small planet sewn from felt. He holds out a brass lantern. The moon hangs behind him on a thread.", "", true) }}
+            {{ loops("cover") }}
+        </div>
+        <div class="cover-text">
+            <h1 class="visually-hidden" id="book-title">Slowly, by Lantern</h1>
+            <p class="cover-name">Aimeri Baddouh, AI&nbsp;engineer</p>
+            <p class="cover-subtitle">A portfolio, with a sloth in it</p>
+            <div class="cover-actions">
+                <a class="button" href="#contents">Begin. There is no hurry.</a>
+                <a class="cover-hurry" href="/resume/">In a hurry? The resume is this way.</a>
             </div>
         </div>
-        <dl class="hero-facts">
-            <div>
-                <dt>Now</dt>
-                <dd>AI at ServicePros, since 2025</dd>
-            </div>
-            <div>
-                <dt>Before</dt>
-                <dd>Poll Everywhere, 2023–2025</dd>
-            </div>
-            <div>
-                <dt>On the side</dt>
-                <dd><a href="{{ site.social.huggingface }}">Open models &amp; datasets<span aria-hidden="true">&nbsp;↗</span></a></dd>
-            </div>
-            <div>
-                <dt>Also</dt>
-                <dd><a href="https://aimeribaddouh.com">Photography<span aria-hidden="true">&nbsp;↗</span></a></dd>
-            </div>
-        </dl>
-    </div>
-</section>
+    </section>
 
-<section class="section" id="focus" aria-labelledby="focus-title">
-    <div class="container section-grid">
-        <p class="section-label"><span>01</span>Now</p>
-        <div class="section-main">
-            <h2 class="section-title" id="focus-title">Three sides of the same work.</h2>
-            <ol class="focus-grid">
-                <li class="focus-item" data-reveal>
-                    <span class="focus-num" aria-hidden="true">i.</span>
-                    <h3>Implementation</h3>
-                    <p>Taking AI from prototype to production: wiring models into real workflows, with the testing and
-                        monitoring that keep them dependable.</p>
-                </li>
-                <li class="focus-item" data-reveal>
-                    <span class="focus-num" aria-hidden="true">ii.</span>
-                    <h3>Research</h3>
-                    <p>Testing what current models can actually do on real problems, and separating what holds up from
-                        what only demos well.</p>
-                </li>
-                <li class="focus-item" data-reveal>
-                    <span class="focus-num" aria-hidden="true">iii.</span>
-                    <h3>Education</h3>
-                    <p>Helping people understand how these tools work, where they fail, and how to use them with good
-                        judgment.</p>
-                </li>
-            </ol>
+    {# ---------- Dedication and contents ---------- #}
+    <section class="front" id="contents" aria-label="Dedication and contents">
+        <div class="front-page">
+            <div class="dedication">
+                <h2>To the <span class="whole">grown-ups</span> <span class="whole">in a hurry.</span></h2>
+                <p>You asked what I do, and somebody has handed you a story about a sloth. I am sorry. You look as if
+                    you have a meeting, so here is <a href="/resume/">my resume</a>. It is accurate, and it leaves out the
+                    sloth.</p>
+                <p>He will still be here when you get back, in more or less the same place. If you stay, look for the
+                    paper tags at the end of the chapters. They are for you, and they leave him out as well.</p>
+                <p>Everyone else may sit down.</p>
+            </div>
+
+            <nav class="toc" aria-label="Contents">
+                <ol>
+                    <li><a href="#visitor"><span class="toc-n">I</span> <span class="toc-t">The First Word</span> <span class="toc-d">Who is talking</span></a></li>
+                    <li><a href="#work"><span class="toc-n">II</span> <span class="toc-t">Three Lamps</span> <span class="toc-d">The day job: AI in production, research and teaching</span></a></li>
+                    <li><a href="#birds"><span class="toc-n">III</span> <span class="toc-t">Borrowed Voices</span> <span class="toc-d">Open-weight language models</span></a></li>
+                    <li><a href="#neighbors"><span class="toc-n">IV</span> <span class="toc-t">Two Neighbors, Two Neighbors</span> <span class="toc-d">Two small datasets, against flattery and repetition</span></a></li>
+                    <li><a href="#door"><span class="toc-n">V</span> <span class="toc-t">The Door in the Dark</span> <span class="toc-d">A text-adventure engine in Rust, with a game to play</span></a></li>
+                    <li><a href="#tree"><span class="toc-n">VI</span> <span class="toc-t">What the Sloth Is Called</span> <span class="toc-d">Data for two languages of the Amazon, Ticuna and Kichwa</span></a></li>
+                    <li><a href="#about"><span class="toc-n">VII</span> <span class="toc-t">Somebody Left the Light On</span> <span class="toc-d">Experience, tools and a portrait</span></a></li>
+                    <li><a href="#writing"><span class="toc-n">VIII</span> <span class="toc-t">To Whom It May Interest</span> <span class="toc-d">Writing</span></a></li>
+                    <li><a href="#morning"><span class="toc-n">IX</span> <span class="toc-t">The Next Word</span> <span class="toc-d">How to write to me</span></a></li>
+                </ol>
+            </nav>
         </div>
-    </div>
-</section>
+    </section>
+</div>
 
-<section class="section" id="work" aria-labelledby="work-title">
-    <div class="container section-grid">
-        <p class="section-label"><span>02</span>Work</p>
-        <div class="section-main">
-            <h2 class="section-title" id="work-title">Selected work.</h2>
-            <p class="section-intro">Most of my AI work is public on Hugging Face: models and datasets. The names are
-                a little silly. The work is earnest.</p>
-
-            <div class="projects">
-                <article class="project" data-reveal>
-                    <div class="project-text">
-                        <p class="project-meta">Fine-tuning · CPT, SFT &amp; DPO · Open weights</p>
-                        <h3 class="project-title">SpoomplesMaxx models</h3>
-                        <p>A family of open-weight creative-writing and roleplay models, trained with continued
-                            pretraining, SFT, and DPO on Qwen, Gemma, Mistral, Granite, GLM, and Seed-OSS bases and
-                            released with GGUF and MLX quantizations. It includes Cardmaker, a full fine-tune of
-                            Ministral 3 14B that turns a one-line idea into a complete SillyTavern character card.</p>
-                        <ul class="project-links">
-                            <li><a class="link-arrow" href="https://huggingface.co/aimeri/spoomplesmaxx-thrasher-24B">Thrasher 24B <span aria-hidden="true">↗</span></a></li>
-                            <li><a class="link-arrow" href="https://huggingface.co/aimeri/spoomplesmaxx-cardmaker-v2">Cardmaker v2 <span aria-hidden="true">↗</span></a></li>
-                            <li><a class="link-arrow" href="{{ site.social.huggingface }}">All models <span aria-hidden="true">↗</span></a></li>
-                        </ul>
-                    </div>
-                    <div class="project-spec">
-                        <p class="spec-figure">14K+</p>
-                        <p class="spec-caption">downloads of the most popular release, Thrasher 24B (GGUF)</p>
-                        <dl>
-                            <div><dt>Bases</dt><dd>Qwen · Gemma · Mistral · Granite · GLM · Seed-OSS</dd></div>
-                            <div><dt>Training</dt><dd>CPT → SFT → DPO</dd></div>
-                            <div><dt>Releases</dt><dd>Safetensors · GGUF · MLX</dd></div>
-                        </dl>
-                    </div>
-                </article>
-
-                <article class="project" data-reveal>
-                    <div class="project-text">
-                        <p class="project-meta">Datasets · Low-resource languages</p>
-                        <h3 class="project-title">Ticuna and Kichwa corpora</h3>
-                        <p>Data for two under-resourced languages of the Amazon. The Ticuna corpus combines parallel
-                            Ticuna–Spanish–Portuguese text, monolingual text, and a lexicon with the dictionary's tone
-                            notation, with the orthography tagged on every row. The Kichwa set consolidates and repairs
-                            three existing community uploads of a Napo Kichwa–Spanish dictionary into one documented,
-                            license-separated dataset.</p>
-                        <ul class="project-links">
-                            <li><a class="link-arrow" href="https://huggingface.co/datasets/aimeri/ticuna-spanish-portuguese">Ticuna corpus <span aria-hidden="true">↗</span></a></li>
-                            <li><a class="link-arrow" href="https://huggingface.co/datasets/aimeri/kichwa-spanish">Kichwa–Spanish <span aria-hidden="true">↗</span></a></li>
-                        </ul>
-                    </div>
-                    <div class="project-spec">
-                        <p class="spec-figure">47K</p>
-                        <p class="spec-caption">Ticuna–Spanish–Portuguese parallel pairs</p>
-                        <dl>
-                            <div><dt>Ticuna (tca)</dt><dd>48K monolingual · 11.5K lexicon entries · 53K instructions</dd></div>
-                            <div><dt>Kichwa (qvo)</dt><dd>13.9K parallel pairs · 6.4K instructions</dd></div>
-                        </dl>
-                    </div>
-                </article>
-
-                <article class="project" data-reveal>
-                    <div class="project-text">
-                        <p class="project-meta">Datasets · One idea each</p>
-                        <h3 class="project-title">Training-data experiments</h3>
-                        <p>Small datasets that each test one idea about how data shapes a model. Olivia-Sys rewrites a
-                            chat dataset without the hedging, sycophantic assistant voice. repremover-xl puts
-                            supervision at the exact turn where a model starts repeating itself.</p>
-                        <ul class="project-links">
-                            <li><a class="link-arrow" href="https://huggingface.co/datasets/aimeri/Olivia-Sys">Olivia-Sys <span aria-hidden="true">↗</span></a></li>
-                            <li><a class="link-arrow" href="https://huggingface.co/datasets/aimeri/repremover-xl">repremover-xl <span aria-hidden="true">↗</span></a></li>
-                        </ul>
-                    </div>
-                    <div class="project-spec">
-                        <dl>
-                            <div><dt>Olivia-Sys</dt><dd>3,886 conversations in a direct, less assistant-coded voice</dd></div>
-                            <div><dt>repremover-xl</dt><dd>7,281 conversations cut where the model looped, with a rewritten turn</dd></div>
-                        </dl>
-                    </div>
-                </article>
-
-                <article class="project" data-reveal>
-                    <div class="project-text">
-                        <p class="project-meta">Rust · WebAssembly · Game engine</p>
-                        <h3 class="project-title">Nightrunner Engine</h3>
-                        <p>A text-adventure engine library written in Rust. It handles parsing and game state for any
-                            front end, including the browser through WebAssembly, and is published on crates.io and
-                            npm. The demo on this site runs on it.</p>
-                        <ul class="project-links">
-                            <li><a class="link-arrow" href="/interactive-portfolio/">Play the demo <span aria-hidden="true">→</span></a></li>
-                            <li><a class="link-arrow" href="https://github.com/aimerib/nightrunner-lib">Source <span aria-hidden="true">↗</span></a></li>
-                            <li><a class="link-arrow" href="https://crates.io/crates/nightrunner_lib">crates.io <span aria-hidden="true">↗</span></a></li>
-                            <li><a class="link-arrow" href="https://www.npmjs.com/package/@nightrunner/nightrunner_lib">npm <span aria-hidden="true">↗</span></a></li>
-                        </ul>
-                    </div>
-                    <div class="project-media">
-                        <img src="https://res.cloudinary.com/slothcrew/image/upload/f_auto,q_auto,c_limit,w_960/v1524112915/portfoliopics/nightrunner-lib.png"
-                            alt="Screenshot of a Nightrunner text adventure" loading="lazy" decoding="async">
-                    </div>
-                </article>
-            </div>
-
-            <div class="earlier">
-                <h3 class="subhead">Earlier</h3>
-                <ul class="earlier-list">
-                    <li>
-                        <a href="https://github.com/aimerib/nightrunner-editor">Nightrunner Editor<span aria-hidden="true">&nbsp;↗</span></a>
-                        <span>A retro-futuristic Tauri and React desktop app for writing Nightrunner games.</span>
-                    </li>
-                    <li>
-                        <a href="https://github.com/aimerib/puppeteer-gif-cast">Puppeteer GIF Cast<span aria-hidden="true">&nbsp;↗</span></a>
-                        <span>A Node.js library that records a website as it scrolls and turns it into a GIF.</span>
-                    </li>
+{# ---------- I ---------- #}
+<section class="spread" id="visitor" data-side="right" aria-labelledby="visitor-title">
+    <div class="stage"><div class="frame">
+        {{ still("visitor", "A small wooden desk at night. The sloth hangs upside down from the arm of the desk lamp and lowers his brass lantern to read a strip of paper that says the, the, the, the. It comes out of a very small machine with round eyes.") }}
+        {{ loops("visitor") }}
+    </div></div>
+    <div class="column">
+        <header class="chapter"><p>I</p><h2 id="visitor-title">The First Word</h2></header>
+        <div class="prose">
+            <p>I am Aimeri Baddouh, an AI engineer at ServicePros Installation Group. I put AI to work, test it, and
+                teach people to use it well. That is the quick answer. Now it can be night.</p>
+            <p>I was teaching a small language model to talk, letting it guess the next word until it was less wrong.
+                So far it had one word. The word was “the.”</p>
+            <p>“The what?” said somebody.</p>
+            <p>A sloth was hanging from my desk lamp, holding a brass lantern.</p>
+            <p>“How long have you been there?”</p>
+            <p>“Since Tuesday,” he said. “You were in a hurry. The what?”</p>
+            <p>“It does not know yet. It needs attention.”</p>
+            <p>“I have plenty,” said the sloth.</p>
+            <p>“And the lantern?”</p>
+            <p>“It is usually dark by the time I arrive.” He thought about this. “I have been called lazy all my life.
+                In English it is even my name. I keep meaning to look it up.”</p>
+            <p>Then he asked me what I did, and I gave him the quick answer.</p>
+            <p>“Thank you,” he said. “Now the slow one.”</p>
+            <p>So I got my coat.</p>
+        </div>
+        <aside class="tag" aria-label="For the grown-ups: the quick answer">
+            {{ string() }}
+            <div class="tag-paper paper">
+                <p class="tag-for">For the grown-ups</p>
+                <h3 class="tag-lead">The quick answer, for the file.</h3>
+                <dl class="facts">
+                    <div><dt>Now</dt><dd>AI engineer at ServicePros Installation Group, since 2025</dd></div>
+                    <div><dt>Before</dt><dd>Software engineering in Rails, Go and Rust since 2019, and before that more than ten years of systems administration and DevOps</dd></div>
+                    <div><dt>On the side</dt><dd>Open models and datasets, a game engine, photography</dd></div>
+                </dl>
+                <ul class="tag-links">
+                    <li><a href="/resume/">Resume</a></li>
+                    <li><a href="{{ resume.pdf.path }}" download="{{ resume.pdf.downloadName }}">Resume, as a PDF</a></li>
                 </ul>
             </div>
+        </aside>
+    </div>
+</section>
 
-            <p class="section-more">
-                <a class="link-arrow" href="{{ site.social.huggingface }}">Hugging Face <span aria-hidden="true">↗</span></a>
-                <a class="link-arrow" href="{{ site.social.github }}">GitHub <span aria-hidden="true">↗</span></a>
-            </p>
+{# ---------- II ---------- #}
+<section class="spread" id="work" data-side="left" data-lamps style="--trim: 0.4" aria-labelledby="lamps-title">
+    <div class="stage"><div class="frame states">
+        {% for lit in ["0", "1", "2", "3"] -%}
+        <div class="state" data-state="{{ lit }}">{{ still("lamps", "A cobbled street on a very small planet, at night, with three odd street lamps: one of iron, one made from a thimble, and one like a carousel hung with little lanterns. They light one after another as you read. The sloth has gone to the far edge to look at them." if lit == "3" else "", lit) }}</div>
+        {%- endfor %}
+        {{ loops("lamps") }}
+    </div></div>
+    <div class="column" id="focus">
+        <header class="chapter"><p>II</p><h2 id="lamps-title">Three Lamps</h2></header>
+        <div class="prose">
+            <p data-lit="0">The first planet was next door, and took us two hours. It had three lamps, all of them out.
+                “Which one is your job?” said the sloth.</p>
+            <p data-lit="1">The first lamp is <strong>implementation</strong>. Any lamp will light once, while everybody
+                is watching, and that is called a prototype. I look after all the other days. I take AI into production,
+                wired into real work such as contract verification, with the testing and monitoring that keep it lit.</p>
+            <p data-lit="2">The second lamp is <strong>research</strong>. I test what current models can actually do with
+                real problems. Some look splendid until somebody leans on them. I lean on them first.</p>
+            <p data-lit="3">The third lamp is <strong>education</strong>. I show people how AI tools work and where they
+                fail, so they can judge for themselves. It is the only lamp people can carry home.</p>
+            <p>The sloth had gone a little way off to see better, which had taken him the whole chapter. “From here,” he
+                called, “it is one light.”</p>
+        </div>
+        <aside class="tag lean" aria-label="For the grown-ups: the day job">
+            {{ string() }}
+            <div class="tag-paper paper">
+                <p class="tag-for">For the grown-ups</p>
+                <h3 class="tag-lead">The day job, in plain words.</h3>
+                <dl class="facts">
+                    <div><dt>Where</dt><dd>ServicePros Installation Group, since 2025</dd></div>
+                    <div><dt>Building</dt><dd>Claude workflows for the team, and AI for complex processes such as contract verification, on Amazon Bedrock</dd></div>
+                    <div><dt>Rolling out</dt><dd>Vendor AI tools, tied into our chat, inventory and scheduling systems</dd></div>
+                    <div><dt>Testing</dt><dd>What current models do on real problems, and what only demos well</dd></div>
+                    <div><dt>Teaching</dt><dd>The team, to use all of it well</dd></div>
+                    <div><dt>Written up</dt><dd><a href="/blog/posts/rent-the-generalist-own-the-specialist/">When to rent a large model and when to train a small one</a>, with the math</dd></div>
+                    <div><dt>After hours</dt><dd><a href="#birds">Open-weight models</a>, <a href="#neighbors">two datasets</a>, <a href="#door">a text-adventure engine</a> and <a href="#tree">data for Ticuna and Kichwa</a></dd></div>
+                </dl>
+            </div>
+        </aside>
+    </div>
+</section>
+
+{# ---------- III ---------- #}
+<section class="spread" id="birds" data-side="right" aria-labelledby="birds-title">
+    <div class="stage"><div class="frame">
+        {{ still("birds", "A planet of wound wool with one bare tree, crowded with felt birds. The sloth sits in the middle of them, reading a card that says: You’re late.") }}
+        {{ loops("birds") }}
+    </div></div>
+    <div class="column">
+        <header class="chapter"><p>III</p><h2 id="birds-title">Borrowed Voices</h2></header>
+        <div class="prose">
+            <p>The lamps are my job. The next four planets are what I do outside it.</p>
+            <p>The first was covered in birds, all singing in voices that were not their own, because I had trained them
+                to.</p>
+            <p>“Which voice is yours?” said the sloth to a mockingbird.</p>
+            <p>“I keep meaning to look it up,” said the mockingbird, in the sloth’s voice. It even had the pause.</p>
+            <p>They are language models for stories and roleplay, most of them named after mimics and thieves: Thrasher,
+                Mockingbird, Catbird, Magpie, Jackdaw. The family is called SpoomplesMaxx. The names are a little silly.
+                The work is earnest. Anyone may download a bird, and it will still be on its branch.</p>
+            <p>Cardmaker sat apart. You give it an idea in one line, and it gives you back a whole character, down to
+                the first words.</p>
+            <p>“A sloth who is early,” said the sloth.</p>
+            <p>Cardmaker gave him a card. The first words were “You’re late.”</p>
+            <p>The sloth kept the card.</p>
+        </div>
+        <aside class="tag" aria-label="For the grown-ups: SpoomplesMaxx models">
+            {{ string() }}
+            <div class="tag-paper paper">
+                <p class="tag-for">For the grown-ups</p>
+                <h3 class="tag-lead">The birds, counted.</h3>
+                <dl class="facts">
+                    <div><dt>What</dt><dd>SpoomplesMaxx, a family of open-weight creative-writing and roleplay models</dd></div>
+                    <div><dt>Bases</dt><dd>Qwen, Gemma, Mistral, Granite, GLM, Seed-OSS</dd></div>
+                    <div><dt>Training</dt><dd>SFT, and for some birds continued pretraining before it or DPO after it</dd></div>
+                    <div><dt>Releases</dt><dd>Safetensors, GGUF, MLX</dd></div>
+                    <div><dt>Downloads</dt><dd>14,000+ so far for the most popular release, <a href="https://huggingface.co/aimeri/spoomplesmaxx-thrasher-24B-GGUF">Thrasher 24B (GGUF)<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></dd></div>
+                    <div><dt>Cardmaker</dt><dd>A full fine-tune of Ministral 3 14B on one 96 GB GPU: a one-line idea in, a complete SillyTavern character card out</dd></div>
+                    <div><dt>Judged by</dt><dd>A fixed set of prompts and long test conversations, not by the loss alone</dd></div>
+                </dl>
+                <ul class="tag-links">
+                    <li><a href="https://huggingface.co/aimeri/spoomplesmaxx-thrasher-24B">Thrasher 24B<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                    <li><a href="https://huggingface.co/aimeri/spoomplesmaxx-cardmaker-v2">Cardmaker v2<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                    <li><a href="{{ site.social.huggingface }}">All models<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</section>
+
+{# ---------- IV ---------- #}
+<section class="spread" id="neighbors" data-side="left" aria-labelledby="neighbors-title">
+    <div class="stage"><div class="frame">
+        {{ still("neighbors", "Two neighbors on one small planet: a glass drinking bird in a top hat, nodding over a thimble, and a crooked cuckoo clock with its cuckoo out. The sloth sits between them on a fence of matchsticks, looking straight ahead.") }}
+        {{ loops("neighbors") }}
+    </div></div>
+    <div class="column">
+        <header class="chapter"><p>IV</p><h2 id="neighbors-title">Two Neighbors, Two&nbsp;Neighbors</h2></header>
+        <div class="prose">
+            <p>Two neighbors shared the next planet: a glass bird who never stopped nodding, and a cuckoo clock.</p>
+            <p>“Great question!” said the bird.</p>
+            <p>“I have not asked it yet,” said the sloth.</p>
+            <p>“Thank you for asking!” said the bird.</p>
+            <p>So the sloth asked it. “Am I lazy?”</p>
+            <p>“You’re absolutely right!” said the bird.</p>
+            <p>“It is five o’clock,” said the clock. “It is five o’clock.”</p>
+            <p>“Then it is ten,” said the sloth.</p>
+            <p>Language models learn both habits from examples, so I made two small datasets of better ones, to see if it
+                would help. Olivia-Sys is thousands of conversations rewritten without the flattery and the hedging. In
+                repremover-xl, real conversations are cut at the exact turn where the model began to repeat itself, and a
+                fresh turn is written in its place.</p>
+            <p>“Why there?” said the sloth.</p>
+            <p>“By the end it has had practice,” I said.</p>
+            <p>As we left, I remarked that the neighbors had never once quarreled.</p>
+            <p>“Have they ever had a conversation?” said the sloth.</p>
+            <p>“Great question!” said the bird.</p>
+        </div>
+        <aside class="tag lean" aria-label="For the grown-ups: two training datasets">
+            {{ string() }}
+            <div class="tag-paper paper">
+                <p class="tag-for">For the grown-ups</p>
+                <h3 class="tag-lead">Two small datasets, one idea each.</h3>
+                <dl class="facts">
+                    <div><dt>Olivia-Sys</dt><dd>3,886 conversations in a direct voice, without the hedging and the flattery</dd></div>
+                    <div><dt>repremover-xl</dt><dd>7,281 conversations, each cut where the model looped, with that turn rewritten</dd></div>
+                    <div><dt>Testing</dt><dd>For repetition, long test conversations, run at least six times, because a single run is noise</dd></div>
+                </dl>
+                <ul class="tag-links">
+                    <li><a href="https://huggingface.co/datasets/aimeri/Olivia-Sys">Olivia-Sys<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                    <li><a href="https://huggingface.co/datasets/aimeri/repremover-xl">repremover-xl<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</section>
+
+{# ---------- V ---------- #}
+<section class="spread" id="door" data-side="right" aria-labelledby="door-title">
+    <div class="stage"><div class="frame" data-door="open">
+        {{ still("door", "A door standing by itself in the dark, on a very small planet. The sloth holds up his lantern to it. Behind the door is a room made of words.") }}
+        {{ loops("door", only=["shut"]) }}
+        <div class="state">
+            {{ still("door", "", "open") }}
+            {{ loops("door", only=["open"]) }}
+        </div>
+        {{ loops("door", only=["opens"]) }}
+        {# It is a door, so people try it. The link in the text says the same, and is there for everybody. #}
+        <a class="way-in" href="/interactive-portfolio/" tabindex="-1" aria-hidden="true"></a>
+    </div></div>
+    <div class="column">
+        <header class="chapter"><p>V</p><h2 id="door-title">The Door in the Dark</h2></header>
+        <div class="prose">
+            <p>The next planet was so dark that we found it by walking into it. The sloth held up his lantern, and it
+                showed us the sloth.</p>
+            <p>“Look,” he said.</p>
+            <p>The dark took him at his word. “You are on a very small planet,” it said. “There is a door here, with
+                light under it.”</p>
+            <p>And there was.</p>
+            <p>This is Nightrunner, an engine I wrote in Rust for text adventures, which are games made only of words. You
+                type what you do, and the game answers. The engine is published, so you can build a dark planet of your
+                own.</p>
+            <p>“Take lamp,” said the sloth.</p>
+            <p>“You already have one,” said the dark.</p>
+            <p>He looked. It was true.</p>
+            <p>“I take a long time,” he said.</p>
+            <p>“It waits,” I said.</p>
+            <p>He liked this so much that he made it wait a little longer. Then he looked at you.</p>
+            <p>There is a real game behind the door, and it runs in your browser.
+                <a href="/interactive-portfolio/">Open the door.</a> It is not locked.</p>
+        </div>
+        <aside class="tag" aria-label="For the grown-ups: Nightrunner Engine">
+            {{ string() }}
+            <div class="tag-paper paper">
+                <p class="tag-for">For the grown-ups</p>
+                <h3 class="tag-lead">What is holding up the door.</h3>
+                <dl class="facts">
+                    <div><dt>What</dt><dd>Nightrunner Engine, a library that does the parsing and game state for any front end</dd></div>
+                    <div><dt>Made with</dt><dd>Rust, compiled to WebAssembly for the browser</dd></div>
+                    <div><dt>Published</dt><dd>On crates.io and npm</dd></div>
+                    <div><dt>Also</dt>
+                        <dd><a href="https://github.com/aimerib/nightrunner-editor">Nightrunner Editor<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a>, a Tauri and React desktop app for writing the games</dd>
+                        <dd><a href="https://github.com/aimerib/puppeteer-gif-cast">Puppeteer GIF Cast<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a>, a Node.js library that films a website as it scrolls</dd></div>
+                </dl>
+                <ul class="tag-links">
+                    <li><a href="/interactive-portfolio/">Play the game</a></li>
+                    <li><a href="https://github.com/aimerib/nightrunner-lib">Source<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                    <li><a href="https://crates.io/crates/nightrunner_lib">crates.io<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                    <li><a href="https://www.npmjs.com/package/@nightrunner/nightrunner_lib">npm<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</section>
+
+{# ---------- VI ---------- #}
+<section class="spread" id="tree" data-side="left" aria-labelledby="tree-title">
+    <div class="stage"><div class="frame">
+        {{ still("tree", "A great kapok tree beside a river at night, with Kichwa words printed on its leaves. The sloth hangs from a branch in front of the full moon, holding the leaf that says killa.") }}
+        {{ loops("tree") }}
+    </div></div>
+    <div class="column">
+        <header class="chapter"><p>VI</p><h2 id="tree-title">What the Sloth Is&nbsp;Called</h2></header>
+        <div class="prose">
+            <p>The sloth saw the river first, because it was his. He hurried. You would not have noticed.</p>
+            <p>By the water stood a tree whose leaves were words, in Ticuna and in Kichwa, two languages of the Amazon.
+                People are speaking both of them tonight, about things that are none of our business. It is the AI models
+                that have hardly met them, so I make data a model can learn from.</p>
+            <p>Thousands of Ticuna sentences hung beside their partners in Spanish or Portuguese.</p>
+            <p>“Ticuna has no known relatives,” I said.</p>
+            <p>“Known to whom?” said the sloth.</p>
+            <p>The Kichwa was a dictionary. Other people had saved three copies of it, each a little torn, and I had
+                made one good one out of the three.</p>
+            <p>“Am I in it?” said the sloth.</p>
+            <p>I turned the leaves. “<i lang="qvo">Intillama</i>,” I read. “That is you. <i lang="qvo">Inti</i> is the
+                sun.”</p>
+            <p>He asked me to read it again.</p>
+            <p>“And lazy?” he said.</p>
+            <p>“<i lang="qvo">Killa</i>,” I read.</p>
+            <p>“Is that all it says?”</p>
+            <p>I turned the leaf over. “It is also the moon.”</p>
+            <p>It was crossing the river. We waited until it was across.</p>
+        </div>
+        <aside class="tag lean" aria-label="For the grown-ups: Ticuna and Kichwa datasets">
+            {{ string() }}
+            <div class="tag-paper paper">
+                <p class="tag-for">For the grown-ups</p>
+                <h3 class="tag-lead">The words belong to the people who speak them. The mending is mine.</h3>
+                <dl class="facts">
+                    <div><dt>Ticuna</dt><dd>A language isolate, spoken where Brazil, Colombia and Peru meet</dd>
+                        <dd>47,000 pairs with Spanish and Portuguese, from Bible translations, and 48,000 lines of Ticuna alone, from Bibles, schoolbooks and other print</dd>
+                        <dd>11,500 entries from the SIL dictionary, the Ticuna half with its tones marked, and 53,000 instructions, with the spelling system tagged on every row</dd></div>
+                    <div><dt>Kichwa</dt><dd>Mostly as spoken on the Napo, in Ecuador</dd>
+                        <dd>13,900 pairs with Spanish and 6,400 instructions, repaired from three community uploads of the UNICEF and DINEIB dictionary, and kept apart by license</dd>
+                        <dd>No fluent speaker has checked the mending yet</dd></div>
+                </dl>
+                <ul class="tag-links">
+                    <li><a href="https://huggingface.co/datasets/aimeri/ticuna-spanish-portuguese">Ticuna corpus<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                    <li><a href="https://huggingface.co/datasets/aimeri/kichwa-spanish">Kichwa–Spanish<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</section>
+
+{# ---------- VII ---------- #}
+<section class="spread" id="about" data-side="right" style="--edge: 4vw" aria-labelledby="mine-title">
+    <div class="stage"><div class="frame">
+        {{ still("mine", "A small planet of stitched felt. The sloth sits for his portrait on a pile of books, in front of a bedsheet on a clothesline, and an old camera on a tripod looks at him. Beside him are a desk with the lamp still on and a chair with a coat over the back. A signpost on the path points home both ways: 2 steps, and 2 years.") }}
+        {{ loops("mine") }}
+    </div></div>
+    <div class="column">
+        <header class="chapter"><p>VII</p><h2 id="mine-title">Somebody Left the Light&nbsp;On</h2></header>
+        <div class="prose">
+            <p>“Which one is yours?” said the sloth.</p>
+            <p>It was easy to find. I had left the lamp on, and the small model was still saying “the.”</p>
+            <p>The path to it is worn both ways. The first time I worked at ServicePros, I made old systems new. Then I
+                left, and spent two years at Poll Everywhere getting presentations to stream, and then I walked back.</p>
+            <p>“Had you forgotten something?” said the sloth.</p>
+            <p>“This time the work is AI,” I said.</p>
+            <p>On the desk he found the paper that began the present age of language models. It is called “Attention Is All
+                You Need.” He read the title twice.</p>
+            <p>“What is on the other pages?” he said.</p>
+            <p>Beside it was my camera. I photograph people and products, and the products are better at holding still.</p>
+            <p>I took the sloth’s picture. It came out very sharp.</p>
+        </div>
+        <aside class="tag" aria-label="For the grown-ups: experience">
+            {{ string() }}
+            <div class="tag-paper paper">
+                <p class="tag-for">For the grown-ups</p>
+                <h3 class="tag-lead">The same path, with dates.</h3>
+                <ol class="path">
+                    <li>
+                        <p class="path-date">2025 to now</p>
+                        <h4>ServicePros Installation Group</h4>
+                        <p>AI engineer. Implementation, research and education.</p>
+                    </li>
+                    <li>
+                        <p class="path-date">2023 to 2025</p>
+                        <h4>Poll Everywhere</h4>
+                        <p>Senior software engineer. Designed and led presentation streaming with Playwright, FFmpeg and Go,
+                            modernized code signing, built geolocation features, and mentored junior developers on
+                            Rails and API design.</p>
+                    </li>
+                    <li>
+                        <p class="path-date">2019 to 2023</p>
+                        <h4>ServicePros Installation Group</h4>
+                        <p>Software engineer. Led the modernization of legacy systems, rebuilt the CI/CD pipelines, and
+                            integrated APM monitoring, Google Maps and OAuth.</p>
+                    </li>
+                </ol>
+                <ul class="tag-links">
+                    <li><a href="/resume/">Resume</a></li>
+                    <li><a href="{{ site.social.linkedin }}">LinkedIn<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                    <li><a href="{{ site.social.github }}">GitHub<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                </ul>
+            </div>
+        </aside>
+        <figure class="pegged">
+            <img src="https://res.cloudinary.com/slothcrew/image/upload/f_auto,q_auto,c_limit,w_640/v1524433231/Slothcrew/profilepic.png"
+                alt="Portrait of Aimeri Baddouh" loading="lazy" decoding="async" width="640" height="640">
+            <figcaption>The author, holding still. More of this at <a href="https://aimeribaddouh.com">aimeribaddouh.com<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></figcaption>
+        </figure>
+        <aside class="tag lean" aria-label="For the grown-ups: tools">
+            {{ string() }}
+            <div class="tag-paper paper">
+                <p class="tag-for">For the grown-ups</p>
+                <h3 class="tag-lead">What is in the drawers.</h3>
+                <dl class="facts">
+                    <div><dt>AI platforms</dt><dd>Claude, Amazon Bedrock, Hugging Face</dd></div>
+                    <div><dt>Training</dt><dd>PyTorch, Transformers, TRL, Unsloth, Axolotl, PEFT and LoRA</dd></div>
+                    <div><dt>Inference</dt><dd>vLLM, llama.cpp (GGUF), MLX</dd></div>
+                    <div><dt>Languages</dt><dd>Python, Ruby, JavaScript, TypeScript, Go, Rust, Elixir</dd></div>
+                    <div><dt>Web</dt><dd>Rails, Hotwire and Stimulus, React, Phoenix, CSS and SCSS</dd></div>
+                    <div><dt>Machines</dt><dd>Docker, AWS, CI/CD, GPU training on RunPod and Vast.ai</dd></div>
+                    <div><dt>Craft</dt><dd>API design, accessibility, UI and UX design</dd></div>
+                </dl>
+            </div>
+        </aside>
+    </div>
+</section>
+
+{# ---------- VIII ---------- #}
+<section class="spread" id="writing" data-side="left" aria-labelledby="letters-title">
+    <div class="stage"><div class="frame">
+        {{ still("letters", "A planet wrapped in brown paper and string, with a red mailbox so full that the letters are falling out. The sloth sits against the post, in front of the moon, and reads a very long letter by lantern light. It begins: Dear whoever, it was very late and it would not work. Then, slowly, it did. I thought you would like to know.") }}
+        {{ loops("letters") }}
+    </div></div>
+    <div class="column">
+        <header class="chapter"><p>VIII</p><h2 id="letters-title">To Whom It May Interest</h2></header>
+        <div class="prose">
+            <p>The last planet was mostly mailbox. The letters in it are mine. I write them about AI, software
+                architecture and game engines, and leave them there for whoever comes by.</p>
+            <p>The sloth chose one called “<a href="/blog/posts/rent-the-generalist-own-the-specialist/">Rent the
+                Generalist, Own the Specialist</a>.”</p>
+            <p>“Is it about houses?” he said.</p>
+            <p>“No,” I said.</p>
+            <p>He read it anyway.</p>
+        </div>
+        <div class="letters paper">
+            <h3 class="subhead">The latest letters</h3>
+            {{ postList(collections.posts.slice(0, 3), level="h4") }}
+            <p class="letters-more"><a href="/blog/">All the letters</a></p>
         </div>
     </div>
 </section>
 
-<section class="section" id="about" aria-labelledby="about-title">
-    <div class="container section-grid">
-        <p class="section-label"><span>03</span>About</p>
-        <div class="section-main">
-            <h2 class="section-title" id="about-title">About.</h2>
-            <div class="about-intro">
-                <div class="about-bio">
-                    <p>I'm a senior software engineer with over seven years across DevOps and full-stack development,
-                        and these days most of it is pointed at AI. At ServicePros I work on bringing it into production,
-                        researching where it actually helps, and teaching people to use it well.</p>
-                    <p>Before coming back, I spent two years at Poll Everywhere designing presentation streaming with
-                        Playwright, FFmpeg, and Go, modernizing code-signing infrastructure, and building geolocation
-                        features. In my first stint at ServicePros I led the modernization of legacy systems and rebuilt
-                        the CI/CD pipelines.</p>
-                    <p>Outside work I train open models and build datasets, which I publish on
-                        <a href="{{ site.social.huggingface }}">Hugging Face</a>, and I keep working on
-                        <a href="https://github.com/aimerib/nightrunner-lib">Nightrunner</a>, a text-adventure engine in
-                        Rust. I also photograph people and products; that work lives at
-                        <a href="https://aimeribaddouh.com">aimeribaddouh.com</a>.</p>
+{# ---------- IX ---------- #}
+<section class="spread" id="morning" data-side="right" aria-labelledby="morning-title">
+    <div class="stage"><div class="frame">
+        {{ still("morning", "The desk at sunrise. The sun is a disc of beaten gold on a thread. The brass lantern hangs from the desk lamp, still lit, and far behind it, small against the sun, the sloth is climbing home along a wire. The small model has fallen asleep on its books.") }}
+        {{ loops("morning") }}
+    </div></div>
+    <div class="column">
+        <header class="chapter"><p>IX</p><h2 id="morning-title">The Next Word</h2></header>
+        <div class="prose">
+            <p>It was nearly light when we got home.</p>
+            <p>“The,” said the small model.</p>
+            <p>“The what?” said the sloth, who had not forgotten.</p>
+            <p>“Morning,” it said. It was the likeliest word.</p>
+            <p>“So it is,” said the sloth. He hung his lantern on the lamp.</p>
+            <p>“You will need that,” I said. “It will be dark by the time you arrive.”</p>
+            <p>“There is a moon,” said the sloth.</p>
+            <p>The sun came up, and he turned his head, as you do when someone says your name.</p>
+            <p>“And who will ask you things now?” he said.</p>
+            <p>“I will find somebody,” I said.</p>
+            <p>“Somebody slow,” said the sloth.</p>
+            <p>He left at once. At noon he was still leaving. I watched all of it.</p>
+            <p>You have read to the end of a story about a sloth, so I think he meant you. Write to me. Ask me something,
+                tell me what you are building and where it is stuck, or say that we should work together. I write
+                back.</p>
+            <p>I have a lantern now. It gives enough light to read a letter by.</p>
+        </div>
+        <form class="letter paper" id="contact" netlify name="portfolio-contact" method="POST" action="/sent/" aria-label="A letter to Aimeri Baddouh">
+            {{ stamp() }}
+            <p class="letter-head"><span>To Aimeri Baddouh</span><span>The desk, <span class="whole">a small planet</span></span><span><a href="mailto:{{ site.email }}">{{ site.email }}</a></span></p>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Your name</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
                 </div>
-                <figure class="about-portrait">
-                    <img src="https://res.cloudinary.com/slothcrew/image/upload/f_auto,q_auto,c_limit,w_640/v1524433231/Slothcrew/profilepic.png"
-                        alt="Portrait of Aimeri Baddouh" loading="lazy" decoding="async">
-                </figure>
-            </div>
-
-            <div class="about-columns">
-                <div>
-                    <h3 class="subhead">Experience</h3>
-                    <ol class="timeline">
-                        <li class="timeline-item is-current">
-                            <span class="timeline-date">2025 – Now</span>
-                            <div>
-                                <h4>ServicePros Installation Group</h4>
-                                <p class="timeline-role">AI implementation, research &amp; education</p>
-                                <p>Building Claude workflows for the team, using Amazon Bedrock to bring AI into complex
-                                    processes like contract verification, and rolling out vendor AI tools that integrate
-                                    deeply with our chat, inventory, and scheduling systems. Also teaching the team to use
-                                    all of it well.</p>
-                            </div>
-                        </li>
-                        <li class="timeline-item">
-                            <span class="timeline-date">2023 – 2025</span>
-                            <div>
-                                <h4>Poll Everywhere</h4>
-                                <p>Led development of presentation streaming solutions, implemented geolocation
-                                    features, and mentored junior developers on modern Rails patterns and API best
-                                    practices.</p>
-                            </div>
-                        </li>
-                        <li class="timeline-item">
-                            <span class="timeline-date">2019 – 2023</span>
-                            <div>
-                                <h4>ServicePros Installation Group</h4>
-                                <p>Overhauled CI/CD pipelines, upgraded legacy code to modern standards, and integrated
-                                    third-party tools including APM monitoring, Google Maps, and OAuth
-                                    authentication.</p>
-                            </div>
-                        </li>
-                    </ol>
-                </div>
-                <div>
-                    <h3 class="subhead">Toolbox</h3>
-                    <dl class="toolbox">
-                        <div>
-                            <dt>AI platforms</dt>
-                            <dd>Claude, Amazon Bedrock, Hugging Face</dd>
-                        </div>
-                        <div>
-                            <dt>Model training</dt>
-                            <dd>Transformers, TRL, Unsloth, Axolotl, PEFT &amp; LoRA</dd>
-                        </div>
-                        <div>
-                            <dt>Inference</dt>
-                            <dd>vLLM, llama.cpp (GGUF), MLX</dd>
-                        </div>
-                        <div>
-                            <dt>Languages</dt>
-                            <dd>Python, Ruby, JavaScript, TypeScript, Go, Rust, Elixir</dd>
-                        </div>
-                        <div>
-                            <dt>Web</dt>
-                            <dd>Rails, Hotwire &amp; Stimulus, React, Phoenix, CSS &amp; SCSS</dd>
-                        </div>
-                        <div>
-                            <dt>Infrastructure</dt>
-                            <dd>Docker, AWS, CI/CD, GPU training on RunPod and Vast.ai</dd>
-                        </div>
-                        <div>
-                            <dt>Craft</dt>
-                            <dd>API design, accessibility, UI/UX design</dd>
-                        </div>
-                    </dl>
+                <div class="form-group">
+                    <label for="email">Your email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
                 </div>
             </div>
-        </div>
-    </div>
-</section>
-
-<section class="section" id="writing" aria-labelledby="writing-title">
-    <div class="container section-grid">
-        <p class="section-label"><span>04</span>Writing</p>
-        <div class="section-main">
-            <h2 class="section-title" id="writing-title">Writing.</h2>
-            <p class="section-intro">Notes on software architecture, game engines, and whatever I'm building.</p>
-            {{ postList(collections.posts.slice(0, 3)) }}
-            <p class="section-more"><a class="link-arrow" href="/blog/">All writing <span aria-hidden="true">→</span></a></p>
-        </div>
-    </div>
-</section>
-
-<section class="section" id="contact" aria-labelledby="contact-title">
-    <div class="container section-grid">
-        <p class="section-label"><span>05</span>Contact</p>
-        <div class="section-main">
-            <h2 class="section-title" id="contact-title">Get in touch.</h2>
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <p class="contact-lede">Interested in working together, or want to talk about AI? Send a note
-                        and I'll get back to you promptly.</p>
-                    <dl class="contact-list">
-                        <div>
-                            <dt>Email</dt>
-                            <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
-                        </div>
-                        <div>
-                            <dt>GitHub</dt>
-                            <dd><a href="{{ site.social.github }}">github.com/aimerib</a></dd>
-                        </div>
-                        <div>
-                            <dt>Hugging Face</dt>
-                            <dd><a href="{{ site.social.huggingface }}">huggingface.co/aimeri</a></dd>
-                        </div>
-                        <div>
-                            <dt>Resume</dt>
-                            <dd><a href="/resume/">View online</a> · <a href="{{ resume.pdf.path }}" download="{{ resume.pdf.downloadName }}">Download PDF</a></dd>
-                        </div>
-                        <div>
-                            <dt>LinkedIn</dt>
-                            <dd><a href="{{ site.social.linkedin }}">in/aimeri-baddouh</a></dd>
-                        </div>
-                    </dl>
-                </div>
-
-                <form class="contact-form" netlify name="portfolio-contact" method="POST">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" name="name" autocomplete="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" autocomplete="email" required>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="6" required></textarea>
-                    </div>
-                    <div data-netlify-recaptcha></div>
-                    <button type="submit" class="button">Send message</button>
-                </form>
+            <div class="form-group">
+                <label for="subject">What it is about</label>
+                <input type="text" id="subject" name="subject" required>
             </div>
-        </div>
+            <div class="form-group">
+                <label for="message">Your letter</label>
+                <textarea id="message" name="message" rows="6" required></textarea>
+            </div>
+            <div class="letter-check"><div data-netlify-recaptcha></div></div>
+            <div class="letter-send">
+                <button type="submit" class="button">Send the letter</button>
+                <p>All four, please.</p>
+            </div>
+        </form>
+        <dl class="addresses">
+            <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="{{ site.social.github }}">github.com/aimerib</a></dd></div>
+            <div><dt>Hugging Face</dt><dd><a href="{{ site.social.huggingface }}">huggingface.co/aimeri</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="{{ site.social.linkedin }}">Aimeri Baddouh</a></dd></div>
+            <div><dt>Resume</dt><dd><a href="/resume/">Read it here</a>, or <a href="{{ resume.pdf.path }}" download="{{ resume.pdf.downloadName }}">take the PDF</a></dd></div>
+        </dl>
     </div>
 </section>
 
@@ -371,3 +521,4 @@ bodyClass: home
   "sameAs": ["{{ site.social.github }}", "{{ site.social.huggingface }}", "{{ site.social.linkedin }}", "https://aimeribaddouh.com"]
 }
 </script>
+<script type="module" src="/assets/js/story.js"></script>

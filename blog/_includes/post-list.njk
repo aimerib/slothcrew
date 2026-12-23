@@ -1,20 +1,16 @@
-{% macro postList(posts, hideTag="") %}
+{#- A list of letters. `level` is the heading the titles get. -#}
+{% macro postList(posts, hideTag="", level="h2") %}
 <ul class="post-list">
     {% for post in posts %}
-    <li class="post-row" data-reveal>
-        <a href="{{ post.url }}" class="post-row-link">
-            <time class="post-row-date" datetime="{{ post.date.toISOString().slice(0, 10) }}">{{ post.date | formatDate }}</time>
-            <span class="post-row-body">
-                <span class="post-row-title">{{ post.data.title }}</span>
-                {% if post.data.description %}<span class="post-row-desc">{{ post.data.description }}</span>{% endif %}
-                {% if post.data.tags %}
-                <span class="post-row-tags">
-                    {%- for tag in post.data.tags %}{% if tag != "posts" and tag != hideTag %}<span>{{ tag }}</span>{% endif %}{% endfor -%}
-                </span>
-                {% endif %}
-            </span>
-            <span class="post-row-arrow" aria-hidden="true">→</span>
-        </a>
+    <li class="post-row">
+        <time class="post-row-date" datetime="{{ post.date.toISOString().slice(0, 10) }}">{{ post.date | formatDate }}</time>
+        <{{ level }} class="post-row-title"><a href="{{ post.url }}">{{ post.data.title | typeset }}</a></{{ level }}>
+        {% if post.data.description %}<p class="post-row-desc">{{ post.data.description | typeset }}</p>{% endif %}
+        {% if post.data.tags %}
+        <p class="post-row-tags">
+            {%- for tag in post.data.tags %}{% if tag != "posts" and tag != hideTag %}<span>{{ tag | topic }}</span>{% endif %}{% endfor -%}
+        </p>
+        {% endif %}
     </li>
     {% endfor %}
 </ul>

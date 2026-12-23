@@ -1,16 +1,26 @@
 ---
 layout: base.njk
 title: Writing
+description: Letters to whoever comes by, about building with AI and other things that take longer than they should.
 permalink: /blog/index.html
+styles:
+  - /assets/css/blog.css
 ---
 {% from "post-list.njk" import postList %}
+{% from "letter.njk" import stamp, stars %}
 
-<div class="container">
-    <header class="page-header">
-        <h1>Writing.</h1>
-        <p class="description">Thoughts, ideas, and projects I'm working on.</p>
-        <p class="page-header-links"><a class="link-arrow" href="/blog/tags/">Browse by topic <span aria-hidden="true">→</span></a></p>
-    </header>
+<div class="night-page">
+    {{ stars([[2, 6, 14], [5, 11, 23], [0, 89, 12], [4, 94.5, 20]]) }}
+    <div class="container">
+        <header class="page-header">
+            <h1>Writing</h1>
+            <p class="description">{{ description }}</p>
+            <p class="page-header-links"><a href="/blog/tags/">Sorted by topic</a></p>
+        </header>
 
-    {{ postList(collections.posts) }}
+        <div class="sheet paper">
+            {{ stamp() }}
+            {{ postList(collections.posts) }}
+        </div>
+    </div>
 </div>

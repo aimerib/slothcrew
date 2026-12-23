@@ -4,18 +4,27 @@ title: Page not found
 permalink: /404.html
 noindex: true
 eleventyExcludeFromCollections: true
+styles:
+  - /assets/css/story.css
 ---
+{% from "story.njk" import still, loops with context %}
 
-<div class="container">
-    <header class="page-header">
-        <p class="eyebrow">404 · Not found</p>
-        <h1>You are in an empty room.<span class="cursor" aria-hidden="true"></span></h1>
-        <p class="terminal"><span class="prompt">&gt; look</span>
-There is no page here. It may have moved, or it never existed.
-Exits lead <a href="/">home</a> and to the <a href="/blog/">writing</a>.</p>
-        <div class="hero-actions page-actions">
-            <a class="button" href="/">Go home</a>
-            <a class="link-arrow" href="/blog/">Read the writing <span aria-hidden="true">→</span></a>
+<section class="spread plate" data-side="left" style="--trim: 0.6">
+    <div class="stage">
+        <div class="frame">
+            {{ still("notfound", "A small planet of worn green felt, with a signpost that says nothing. Paw prints lead over the top, where three claws are still holding on and the end of a red scarf is in the wind. A lantern glows from the other side.", "", true) }}
+            {{ loops("notfound") }}
         </div>
-    </header>
-</div>
+    </div>
+    <div class="column">
+        <header class="chapter">
+            <p>404</p>
+            <h1>Nothing Here</h1>
+        </header>
+        <div class="prose">
+            <p>The page you wanted has left this planet, or was never on it.</p>
+            <p>The sloth has gone to look on the other side. He may be some time.</p>
+        </div>
+        <p class="plate-ways"><a class="button" href="/">Start from the cover</a> <a href="/blog/">Read a letter instead</a></p>
+    </div>
+</section>

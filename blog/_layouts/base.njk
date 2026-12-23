@@ -17,32 +17,56 @@
     <meta property="og:type" content="{% if layout == 'post.njk' %}article{% else %}website{% endif %}">
     <meta property="og:url" content="{{ site.url }}{{ page.url }}">
     <meta property="og:site_name" content="{{ site.title }}">
+    <meta property="og:image" content="{{ site.url }}/social/{{ card.image if card else "slowly-by-lantern.jpg" }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ card.alt if card else "A woolly sloth hangs from a crooked tree on a very small patchwork planet, holding a brass lantern. Brass letters on threads spell Slowly, by Lantern." }}">
 
     <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ pageTitle | safe }}">
     <meta name="twitter:description" content="{{ pageDescription | safe }}">
 
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#090b16">
+    <meta name="theme-color" content="#10122a">
     <link rel="icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Inter:opsz,wght@14..32,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    {%- set fonts = "https://fonts.googleapis.com/css2?family=Courier+Prime&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=IM+Fell+Double+Pica:ital@0;1&display=swap" %}
+    <script>
+        // The page waits for its list of fonts, to open in its own type, but not longer than this.
+        // Safari would stay white in the meantime, unless it takes the list for one that is about paper.
+        {
+            const list = document.createElement('link'), page = document.documentElement.classList, go = () => page.remove('waits');
+            page.add('waits');
+            Object.assign(list, {
+                rel: 'stylesheet', href: '{{ fonts | safe }}', media: navigator.vendor.startsWith('Apple') ? 'print' : 'all',
+                onload: () => { list.media = 'all'; go(); }, onerror: go
+            });
+            document.head.append(list);
+            setTimeout(go, 1500);
+        }
+    </script>
+    <noscript><link rel="stylesheet" href="{{ fonts | safe }}"></noscript>
     <link rel="stylesheet" href="/assets/css/style.css">
-    <link rel="stylesheet" href="/assets/css/blog.css">
     {%- for href in styles %}
     <link rel="stylesheet" href="{{ href }}">
     {%- endfor %}
-    <script>document.documentElement.classList.add('js');</script>
+    <script>
+        document.documentElement.classList.add('js', 'arriving');
+        try { if (localStorage.getItem('hold-still')) document.documentElement.classList.add('hold-still'); } catch {}
+        // A smooth scroll would still be on its way to a chapter when the fonts come in and move it.
+        addEventListener('load', () => setTimeout(() => document.documentElement.classList.remove('arriving'), 200));
+    </script>
 </head>
 <body id="top" class="{{ bodyClass }}">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" id="site-header">
-        <div class="container header-inner">
-            <a href="/" class="wordmark"><span class="wordmark-mark" aria-hidden="true"></span>Aimeri Baddouh</a>
+        <div class="header-inner">
+            <a href="/" class="wordmark">{% include "lantern.svg" %}Aimeri Baddouh</a>
             <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
                 <span class="menu-toggle-label">Menu</span>
                 <span class="menu-toggle-icon" aria-hidden="true"></span>
@@ -51,13 +75,14 @@
                 <ul>
                     <li><a href="/#work">Work</a></li>
                     <li><a href="/#about">About</a></li>
-                    <li><a href="/blog/"{% if page.url.startsWith('/blog') %} aria-current="page"{% endif %}>Writing</a></li>
+                    <li><a href="/blog/"{% if page.url == '/blog/' %} aria-current="page"{% elif page.url.startsWith('/blog') %} aria-current="true"{% endif %}>Writing</a></li>
                     <li><a href="/resume/"{% if page.url.startsWith('/resume') %} aria-current="page"{% endif %}>Resume</a></li>
                     <li><a href="/#contact">Contact</a></li>
-                    <li><a href="https://aimeribaddouh.com" class="nav-external">Photography<span aria-hidden="true">&nbsp;↗</span></a></li>
+                    <li><a href="https://aimeribaddouh.com" class="nav-external">Photography<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
                 </ul>
             </nav>
         </div>
+        <div class="thread" id="thread" aria-hidden="true"></div>
     </header>
 
     <main id="main">
@@ -65,14 +90,14 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container footer-inner">
+        <div class="footer-inner">
             <p class="footer-copy">&copy; {% year %} {{ site.author }}</p>
             <ul class="footer-links">
                 <li><a href="/resume/">Resume</a></li>
-                <li><a href="{{ site.social.github }}">GitHub<span aria-hidden="true">&nbsp;↗</span></a></li>
-                <li><a href="{{ site.social.huggingface }}">Hugging Face<span aria-hidden="true">&nbsp;↗</span></a></li>
-                <li><a href="{{ site.social.linkedin }}">LinkedIn<span aria-hidden="true">&nbsp;↗</span></a></li>
-                <li><a href="https://aimeribaddouh.com">Photography<span aria-hidden="true">&nbsp;↗</span></a></li>
+                <li><a href="{{ site.social.github }}">GitHub<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                <li><a href="{{ site.social.huggingface }}">Hugging Face<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                <li><a href="{{ site.social.linkedin }}">LinkedIn<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
+                <li><a href="https://aimeribaddouh.com">Photography<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a></li>
             </ul>
             <a class="footer-top" href="#top">Back to top<span aria-hidden="true">&nbsp;↑</span></a>
         </div>

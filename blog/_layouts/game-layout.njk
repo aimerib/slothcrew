@@ -1,29 +1,18 @@
 ---
 layout: base.njk
+bodyClass: game-body
+styles:
+  - /assets/css/game.css
+description: A small text adventure in the dark. You say what you do, and whatever you have said, you can take back. It runs in your browser on Nightrunner, an engine written in Rust.
 ---
+{% include "game-interface.html" %}
 
-<div class="game-section">
-  <div class="container">
-    <header class="page-header">
-      <p class="eyebrow">Interactive demo · Nightrunner Engine</p>
-      <h1>{{ title }}</h1>
-      <p class="description">Experience a day in the life of a software engineer through this interactive text adventure. Explore my skills, projects, and professional journey by typing commands and navigating the virtual world. This is an interactive demo of the Nightrunner Engine which powers this game.</p>
-    </header>
+<section class="game-foot">
+  <p>The dark is <a href="https://github.com/aimerib/nightrunner-lib">Nightrunner<span aria-hidden="true">&nbsp;↗&#xFE0E;</span></a>, an engine for text adventures that Aimeri wrote in Rust and compiled to WebAssembly. It never changes the world in place. Every move makes a new one and keeps the old, and that is why you can turn back a page. What you say to it stays in your browser.</p>
+  <p class="game-foot-ways">
+    <a href="/#door">Go back outside</a>
+    <button type="button" id="game-again">Start again</button>
+  </p>
+</section>
 
-    <div class="game-wrapper">
-      {% include "game-interface.html" %}
-    </div>
-
-    <div class="game-footer">
-      <p>Built with the <a href="https://github.com/aimerib/nightrunner-lib">Nightrunner Engine</a>, my text adventure library written in Rust and compiled to WebAssembly.</p>
-
-      <div class="game-actions">
-        <button id="reset-game" class="button button-outline" type="button">Reset game</button>
-        <a href="/#work" class="button">View other projects</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<link rel="stylesheet" href="/assets/css/game.css">
 <script type="module" src="/assets/js/game.js"></script>

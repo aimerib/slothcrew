@@ -1,0 +1,51 @@
+{#- Pictures from studio/. Sizes and loops come from blog/_data/shots.json, the same
+    list studio/shoot.mjs shoots from. Import these `with context`. -#}
+
+{%- set tall = "(max-aspect-ratio: 5/4)" -%}
+
+{#- One picture: 16:9 for wide windows, upright for phones. -#}
+{% macro still(name, alt, state="", first=false) -%}
+{%- set shot = shots[name] -%}
+{%- set id = "/assets/images/story/" + name -%}
+{%- set as = ("-" + state) if state != "" else "" -%}
+<picture>
+    <source media="{{ tall }}" type="image/avif" sizes="100vw" srcset="{{ id }}-tall{{ as }}-960.avif 960w, {{ id }}-tall{{ as }}-1440.avif 1440w" width="{{ shot.tall[0] }}" height="{{ shot.tall[1] }}">
+    <source media="{{ tall }}" type="image/webp" srcset="{{ id }}-tall{{ as }}-960.webp" width="{{ shot.tall[0] }}" height="{{ shot.tall[1] }}">
+    <source type="image/avif" sizes="max(100vw, 177.7vh)" srcset="{{ id }}-wide{{ as }}-1600.avif 1600w, {{ id }}-wide{{ as }}-2560.avif 2560w">
+    <img src="{{ id }}-wide{{ as }}-1600.webp" alt="{{ alt }}" width="{{ shot.wide[0] }}" height="{{ shot.wide[1] }}" {% if first %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}>
+</picture>
+{%- endmacro %}
+
+{#- The upright picture at any size of window, for the game. They wait until they are needed. -#}
+{% macro upright(name, alt, state="", first=false) -%}
+{%- set shot = shots[name] -%}
+{%- set id = "/assets/images/story/" + name + "-tall" + (("-" + state) if state else "") -%}
+<picture>
+    <source type="image/avif" sizes="(max-aspect-ratio: 5/4) 100vw, 80vh" srcset="{{ id }}-960.avif 960w, {{ id }}-1440.avif 1440w">
+    <img src="{{ id }}-960.webp" alt="{{ alt }}" width="{{ shot.tall[0] }}" height="{{ shot.tall[1] }}" {% if first %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}>
+</picture>
+{%- endmacro %}
+
+{#- The parts of a picture that move, or only some of them. -#}
+{% macro loops(name, formats=["wide", "tall"], only=[]) -%}
+{%- set shot = shots[name] -%}
+{%- for part, l in shot.loops -%}
+{%- for format in formats -%}
+{%- if l[format] and (not only.length or part in only) -%}
+{%- set c = l[format] -%}{%- set f = shot[format] -%}
+{%- set rows = (l.frames / l.columns) | round(0, "ceil") -%}
+{%- set id = "/assets/images/story/" + name + "-" + part + "-" + format -%}
+<div class="loop loop-{{ format }}" aria-hidden="true" data-loop="{{ part }}" data-frames="{{ l.frames }}" data-columns="{{ l.columns }}" data-rows="{{ rows }}"
+    {%- if l.reel %} data-reel{% endif %}{% if l.fps %} data-fps="{{ l.fps }}"{% endif %}{% if l.play %} data-play="{{ l.play }}"{% endif %}
+    style="left:{{ (c[0] / f[0] * 100) | round(4) }}%;top:{{ (c[1] / f[1] * 100) | round(4) }}%;width:{{ (c[2] / f[0] * 100) | round(4) }}%;height:{{ (c[3] / f[1] * 100) | round(4) }}%">
+    <picture><source type="image/avif" srcset="{{ id }}.avif"><img src="{{ id }}.webp" alt="" fetchpriority="low" loading="lazy" decoding="async" style="width:{{ l.columns * 100 }}%;height:{{ rows * 100 }}%"></picture>
+</div>
+{%- endif -%}
+{%- endfor -%}
+{%- endfor -%}
+{%- endmacro %}
+
+{#- The string a paper tag hangs by. -#}
+{% macro string() -%}
+<svg class="tag-string" viewBox="0 0 48 118" aria-hidden="true" focusable="false"><path d="M22 0c2 24-4 48-3 70 1 16 2 30 5 42 3-10 6-24 5-40C28 50 27 26 27 0"/></svg>
+{%- endmacro %}

@@ -1,0 +1,28 @@
+{#- A stamp and its postmark, for the corner of a letter. `when` is a date, or nothing. -#}
+{% macro stamp(when="") %}
+<div class="stamp" aria-hidden="true">
+    <picture class="stamp-paper">
+        <source type="image/avif" srcset="/assets/images/story/stamp.avif">
+        <img src="/assets/images/story/stamp.webp" alt="" width="400" height="480" loading="lazy" decoding="async">
+    </picture>
+    <svg class="postmark" viewBox="0 0 190 92" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="46" cy="46" r="43"/><circle cx="46" cy="46" r="28" stroke-width="1.4"/>
+            <path d="M94 24c14-7 22 7 36 0s22 7 36 0 14 0 22-1M96 39c14-7 22 7 36 0s22 7 36 0 12 0 20-1M96 54c14-7 22 7 36 0s22 7 36 0 12 0 20-1M94 69c14-7 22 7 36 0s22 7 36 0 14 0 22-1"/>
+        </g>
+        <path id="postmark-ring" d="M46 46m-32.5 0a32.5 32.5 0 1 1 65 0a32.5 32.5 0 1 1 -65 0" fill="none"/>
+        <text class="postmark-ring"><textPath href="#postmark-ring" startOffset="2%">A SMALL PLANET · BY SLOTH ·</textPath></text>
+        <text class="postmark-date" x="46" y="43">{% if when %}{{ when.slice(0, 3) | upper }} {{ when.split(" ")[1] | replace(",", "") }}{% else %}NO{% endif %}</text>
+        <text class="postmark-date" x="46" y="57">{{ when.split(", ")[1] if when else "HURRY" }}</text>
+    </svg>
+</div>
+{% endmacro %}
+
+{#- Brass stars on threads, for the margins. Each: which star, how far across, how far down. -#}
+{% macro stars(list) %}
+<div class="stars" aria-hidden="true">
+    {%- for s in list %}
+    <i style="--star:{{ s[0] }};--x:{{ s[1] }};--drop:{{ s[2] }}"></i>
+    {%- endfor %}
+</div>
+{% endmacro %}

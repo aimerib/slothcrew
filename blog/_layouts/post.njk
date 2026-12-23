@@ -1,21 +1,24 @@
 ---
 layout: base.njk
+styles:
+  - /assets/css/blog.css
 ---
 {% from "responsive-image.njk" import responsiveImage %}
+{% from "letter.njk" import stamp, stars %}
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "{{ title }}",
+  "headline": {{ title | dump | safe }},
   "author": {
     "@type": "Person",
     "name": "{{ site.author }}",
     "url": "{{ site.url }}"
   },
-  "datePublished": "{{ date | safe }}",
-  "dateModified": "{{ date | safe }}",
-  "description": "{{ description }}",
+  "datePublished": "{{ page.date.toISOString() }}",
+  "dateModified": "{{ page.date.toISOString() }}",
+  "description": {{ description | dump | safe }},
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "{{ site.url }}{{ page.url }}"
@@ -24,42 +27,44 @@ layout: base.njk
 }
 </script>
 
-<article class="blog-post">
+<article class="blog-post night-page">
+    {{ stars([[0, 5, 21], [3, 9.5, 11], [6, 91, 16], [1, 95.5, 27]]) }}
     <div class="container">
-        <header class="post-header">
-            <p class="post-kicker"><a href="/blog/">Writing</a><span aria-hidden="true"> / </span><time datetime="{{ page.date.toISOString().slice(0, 10) }}">{{ date | formatDate }}</time></p>
-            <h1>{{ title }}</h1>
-            {% if description %}<p class="post-dek">{{ description }}</p>{% endif %}
-            {% if tags %}
-            <ul class="post-tags">
-                {% for tag in tags %}
-                <li><a href="/blog/tags/{{ tag | slug }}/">#{{ tag }}</a></li>
-                {% endfor %}
-            </ul>
+        <div class="sheet paper">
+            {{ stamp(date | formatDate) }}
+            <header class="post-header">
+                <p class="post-kicker"><a href="/blog/">Writing</a><span aria-hidden="true">/</span><time datetime="{{ page.date.toISOString().slice(0, 10) }}">{{ date | formatDate }}</time></p>
+                <h1>{{ title | typeset }}</h1>
+                {% if description %}<p class="post-dek">{{ description | typeset }}</p>{% endif %}
+                {% if tags %}
+                <ul class="post-tags" aria-label="Topics">
+                    {% for tag in tags %}
+                    <li><a href="/blog/tags/{{ tag | slug }}/">{{ tag | topic }}</a></li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </header>
+
+            {% if featured_image %}
+            <div class="post-featured-image">
+                {{ responsiveImage(featured_image, featured_image_alt or title, "(min-width: 900px) 740px, 88vw") }}
+            </div>
             {% endif %}
-        </header>
 
-        {% if featured_image %}
-        <div class="post-featured-image">
-            {{ responsiveImage(featured_image, title, "(min-width: 1200px) 1200px, 100vw") }}
-        </div>
-        {% endif %}
-
-        <div class="post-content">
-            {{ content | safe }}
+            <div class="post-content">
+                {{ content | withoutTitle(title) | safe }}
+            </div>
         </div>
 
         {% set relatedPosts = page | getRelatedPosts(collections) %}
         {% if relatedPosts.length > 0 %}
         <aside class="related-posts" aria-labelledby="related-title">
-            <h2 id="related-title" class="subhead">Related</h2>
+            <h2 id="related-title" class="subhead">Letters about the same things</h2>
             <ul>
                 {% for related in relatedPosts %}
                 <li>
-                    <a href="{{ related.url }}" class="related-post-link">
-                        <span class="related-title">{{ related.data.title }}</span>
-                        {% if related.data.description %}<span class="related-desc">{{ related.data.description }}</span>{% endif %}
-                    </a>
+                    <h3 class="related-title"><a href="{{ related.url }}">{{ related.data.title | typeset }}</a></h3>
+                    {% if related.data.description %}<p class="related-desc">{{ related.data.description | typeset }}</p>{% endif %}
                 </li>
                 {% endfor %}
             </ul>
@@ -68,16 +73,16 @@ layout: base.njk
 
         {%- set previousPost = collections.posts | getPreviousCollectionItem %}
         {%- set nextPost = collections.posts | getNextCollectionItem %}
-        <nav class="post-navigation" aria-label="More posts">
+        <nav class="post-navigation" aria-label="More letters">
             {% if previousPost %}
-            <a class="prev-post" href="{{ previousPost.url }}"><span class="subhead">Previous</span>{{ previousPost.data.title }}</a>
+            <a class="prev-post" href="{{ previousPost.url }}"><span class="subhead">A newer letter</span>{{ previousPost.data.title | typeset }}</a>
             {% else %}
             <span></span>
             {% endif %}
             {% if nextPost %}
-            <a class="next-post" href="{{ nextPost.url }}"><span class="subhead">Next</span>{{ nextPost.data.title }}</a>
+            <a class="next-post" href="{{ nextPost.url }}"><span class="subhead">An older letter</span>{{ nextPost.data.title | typeset }}</a>
             {% else %}
-            <a class="next-post" href="/blog/"><span class="subhead">Back to</span>All writing</a>
+            <a class="next-post" href="/blog/"><span class="subhead">Back to</span>All the letters</a>
             {% endif %}
         </nav>
     </div>

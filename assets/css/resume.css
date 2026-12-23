@@ -1,7 +1,7 @@
 /*
   Resume: the /resume/ page and the PDF printed from it (npm run resume:pdf).
 
-  The sheet uses static font files rather than the site's variable fonts:
+  The sheet has static font files of its own, and they should stay static:
   Chromium embeds variable fonts in PDFs as Type 3 glyphs, which some ATS
   parsers read badly; static fonts are embedded as TrueType with a proper
   text map. Ligatures are off for the same reason ("fi" stays two letters).
@@ -52,12 +52,15 @@
 }
 
 .resume-toolbar {
+  width: min(100% - 2 * var(--gutter), 8.5in);
+  max-width: none;
+  padding-inline: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem 2rem;
-  padding-block: clamp(2.5rem, 6vw, 4rem) 1.75rem;
+  padding-block: calc(var(--header-h) + clamp(2.5rem, 6vw, 4rem)) 1.75rem;
 }
 
 .resume-toolbar .eyebrow {
@@ -87,10 +90,11 @@
   border-radius: 4px;
   background: #fff;
   color: var(--r-ink);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 60px rgb(0 0 0 / 0.5), 0 0 6rem rgb(177 77 255 / 0.12);
+  box-shadow: 0 0.2rem 0.4rem rgb(6 6 20 / 0.4), 0 2rem 4rem rgb(6 6 20 / 0.5);
   font-family: 'Resume Sans', Arial, Helvetica, sans-serif;
   font-size: 9.3pt;
   line-height: 1.33;
+  font-variant: normal;
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "clig" 0, "calt" 0;
   hyphens: manual;
@@ -221,22 +225,47 @@
   font-weight: 600;
 }
 
+/* On the site the accent is the red of his scarf. The PDF keeps its own. */
+@media screen {
+  .resume {
+    --r-accent: #93361f;
+  }
+
+  .resume ::selection {
+    background: #ffd9a0;
+  }
+}
+
+/* Firefox would break an address at its slash */
+@media screen and (min-width: 40.0625em) {
+  .resume-contact a {
+    white-space: nowrap;
+  }
+}
+
 /* Small screens: full-bleed sheet, readable type */
-@media screen and (max-width: 640px) {
+@media screen and (max-width: 40em) {
   .resume {
     width: 100%;
     padding: 1.75rem var(--gutter) 2rem;
     border-radius: 0;
     box-shadow: none;
     font-size: 0.9375rem;
+    overflow-wrap: anywhere;
   }
 
   .resume-name {
     font-size: 2.5rem;
   }
 
+  /* far enough apart for a thumb */
   .resume-contact {
-    overflow-wrap: anywhere;
+    margin-top: 0.25rem;
+    line-height: 2.3;
+  }
+
+  .resume-contact a {
+    padding-block: 0.45rem;
   }
 }
 

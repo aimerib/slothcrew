@@ -1,20 +1,26 @@
 ---
 layout: base.njk
 title: Topics
+description: What Aimeri Baddouh writes about, sorted by topic.
 permalink: /blog/tags/
+styles:
+  - /assets/css/blog.css
 ---
+{% from "letter.njk" import stars %}
 
-<div class="container">
-    <header class="page-header">
-        <h1>Topics.</h1>
-        <p class="description">Browse posts by topic.</p>
-    </header>
+<div class="night-page">
+    {{ stars([[1, 6, 12], [7, 12, 20], [3, 90, 17], [6, 95, 9]]) }}
+    <div class="container">
+        <header class="page-header">
+            <p class="page-header-links"><a href="/blog/">All the letters</a></p>
+            <h1>Topics</h1>
+            <p class="description">The number says how many letters there are. I write slowly.</p>
+        </header>
 
-    <ul class="tag-cloud">
-        {% for tag in collections.tagList %}
-        <li>
-            <a href="/blog/tags/{{ tag | slug }}/">{{ tag }}<span class="tag-count">{{ collections[tag].length }}</span></a>
-        </li>
-        {% endfor %}
-    </ul>
+        <ul class="tag-cloud">
+            {% for tag in collections.tagList %}
+            <li><a href="/blog/tags/{{ tag | slug }}/">{{ tag | topic }}<span class="tag-count">{{ collections[tag].length }}</span></a></li>
+            {% endfor %}
+        </ul>
+    </div>
 </div>

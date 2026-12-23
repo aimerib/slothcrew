@@ -5,6 +5,7 @@ date: 2025-03-28
 description: Discover how immutable state patterns in Rust create robust, time-travel capable game engines that work seamlessly across platforms.
 permalink: /blog/posts/{{ title | slug }}/index.html
 featured_image: https://res.cloudinary.com/slothcrew/image/upload/f_auto,q_auto/v1524112915/portfoliopics/nightrunner-lib.png
+featured_image_alt: "An early Nightrunner test game in a terminal, green on black. A box reads: first room. Here you see: an item1, an item2, subject1."
 tags: 
     - rust
     - game development

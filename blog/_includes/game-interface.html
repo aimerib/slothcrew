@@ -1,59 +1,56 @@
-<div class="game-container">
-    <div class="game-header">
-      <h2>A Day in the Life of Aimeri</h2>
-      <p class="game-subtitle">An Interactive Text Adventure</p>
+{% from "story.njk" import upright, loops with context %}
+<section class="game" id="game" aria-labelledby="game-title" data-pdf="{{ resume.pdf.path }}" data-pdf-name="{{ resume.pdf.downloadName }}">
+  <div class="game-picture">
+    {% for scene in game.scenes -%}
+    <div class="scene{% if loop.first %} is-on{% endif %}" data-scene="{{ scene.name }}" style="--focus: {{ scene.focus }}{% if scene.wide %}; --focus-wide: {{ scene.wide }}{% endif %}{% if scene.ratio %}; --ratio: {{ scene.ratio }}{% endif %}">
+      <div class="scene-frame">{{ upright(scene.shot, scene.alt, scene.state, loop.first) }}{{ loops(scene.shot, ["tall"], [] if scene.loops === true else scene.loops) if scene.loops }}</div>
     </div>
-    
-    <div class="game-display">
-      <div id="game-output" class="game-output"></div>
+    {%- endfor %}
+  </div>
+
+  <div class="game-words" id="game-words">
+    <header class="game-head is-title" id="game-head">
+      <p><a href="/#door">Chapter V</a>, continued</p>
+      <h1 id="game-title">The Other Side of the Door</h1>
+      <p class="game-where" id="game-where"></p>
+    </header>
+
+    <div class="game-page" id="game-page" role="group" aria-label="Page 1" tabindex="-1">
+      {{ game.first | safe }}
     </div>
-    
-    <div class="game-input-area">
-      <form id="game-form">
-        <div class="input-group">
-          <span class="input-prefix">&gt;</span>
-          <input type="text" id="game-input" class="game-input" placeholder="Type your command..." autocomplete="off">
-        </div>
-        <button type="submit" class="button">Send</button>
+    <div class="game-aside" id="game-aside" role="group" aria-label="Answer" tabindex="-1" hidden></div>
+
+    <noscript><p class="game-note">The dark cannot answer without JavaScript. The rest of the planet is <a href="/#door">outside</a>.</p></noscript>
+    <p class="game-note game-late">The dark has not answered yet. The rest of the planet is <a href="/#door">outside</a>.</p>
+
+    <div class="game-pocket" id="game-pocket" hidden>
+      <p id="game-pocket-label">In your pocket</p>
+      <ul id="game-bag" role="list" aria-labelledby="game-pocket-label"></ul>
+    </div>
+
+    <div class="game-hands" id="game-hands">
+      <p class="game-guess" id="game-guess">The small model guesses what you will say:</p>
+      <ul class="game-ways" id="game-ways" role="list" aria-labelledby="game-guess">
+        <li><button type="button"></button></li>
+        <li><button type="button"></button></li>
+        <li><button type="button"></button></li>
+      </ul>
+      <form class="game-say" id="game-say" autocomplete="off">
+        <span class="game-prompt" aria-hidden="true">&gt;</span>
+        <label class="visually-hidden" for="game-input">What do you do?</label>
+        <input id="game-input" type="text" placeholder="or something else" maxlength="120" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <button type="submit">Say it</button>
       </form>
     </div>
-    
-    <div class="game-help">
-      <h3>Available Commands</h3>
-      <p class="game-subtitle">These are the commands you can use to navigate the game.</p>
-      <div class="game-help-grid">
-        <div class="game-command">
-          <strong>look</strong>
-          <span>Examine your surroundings</span>
-        </div>
-        <div class="game-command">
-          <strong>inventory</strong>
-          <span>Check what you're carrying</span>
-        </div>
-        <div class="game-command">
-          <strong>take [item]</strong>
-          <span>Pick up an object</span>
-        </div>
-        <div class="game-command">
-          <strong>drop [item]</strong>
-          <span>Put down an object</span>
-        </div>
-        <div class="game-command">
-          <strong>use [item]</strong>
-          <span>Use or operate an item</span>
-        </div>
-        <div class="game-command">
-          <strong>talk to [person]</strong>
-          <span>Speak with someone</span>
-        </div>
-        <div class="game-command">
-          <strong>go [direction]</strong>
-          <span>Move north, south, east, west</span>
-        </div>
-        <div class="game-command">
-          <strong>help</strong>
-          <span>Show more commands</span>
-        </div>
+
+    <div class="game-turn">
+      <div class="game-tape" id="game-tape-box">
+        <ol id="game-tape" role="list" aria-label="Everything you have said"></ol>
       </div>
+      <button type="button" id="game-back">Turn back</button>
+      <p id="game-folio" aria-hidden="true">1</p>
+      <button type="button" id="game-on">Read on</button>
     </div>
+    <div class="visually-hidden" id="game-voice" aria-live="polite"></div>
   </div>
+</section>
